@@ -1,0 +1,97 @@
+SandSkeleton_em:
+  Template: em_SandVanillaMobs_Aggresive
+  Display: Sand skeleton
+  Type: SKELETON
+  Health: 30
+  Damage: 7
+  Faction: Desert
+  Options:
+    MovementSpeed: 0.2
+    PreventSunburn: true
+    PreventOtherDrops: true
+    FollowRange: 18
+    Silent: true
+  AIPathfindingMalus:
+  - WATER -20
+  AIGoalSelectors:
+  - clear
+  - fleeplayers{d=3;s=1;ss=1}
+  - rangedattack{attackradius=8}
+  - lookatplayers
+  - randomstroll
+  - randomlookaround
+  - float
+  Drops:
+  - exp 10-12 1
+  - bone 1 0.5
+  - bone 1 0.5
+  KillMessages:
+  - '<target.name> was buried by sand skeletons.'
+  - '<target.name> was slain by sand skeletons.'
+  - 'A sand skeleton killed <target.name>.'
+  Skills:
+  
+  - model{m=em_sand_skeleton} @self ~onSpawn
+  - model{m=em_sand_skeleton} @self ~onLoad
+  
+  - cancelEvent{sync=true} ~onShoot
+  
+  - setstance{stance=normal} @self ~onSpawn
+  
+  - setvariable{var=caster.eichpee;value="<caster.mhp>";t=integer} @Self ~onSpawn
+  - skill{s=SandSkeleton_em_hp_check} @Self ~onEntercombat 
+
+  - setSpeed{m=0.8} @Self ~onSpawn
+  - skill:SandSkeleton_em_EnterCombat @self ~onDamaged ?~isPlayer
+  - skill:SandSkeleton_em_EnterCombat @self ~onTimer:20 ?targetInLineOfSight
+
+  - skill{s=SandSkeleton_em_idlesounds_trigger} ~onTimer:32 0.6 ?!incombat
+  - skill{s=SandSkeleton_em_idlesounds_trigger} ~onTimer:32 0.3 ?incombat
+  - s{soundcategory=HOSTILE;s=block.sand.break;p=0.8} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.skeleton.hurt;p=0.8} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=block.sand.break;p=0.4} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=block.chorus_flower.death;p=1} @self ~onDeath
+  - s{soundcategory=HOSTILE;s=entity.skeleton.death;p=<random.float.0.8to1.2>;v=1} @self ~onDeath
+  - e:p{p=CLOUD;hs=0.5;vs=0.3;a=30;delay=40} @self ~onDeath
+
+  - skill{s=[
+    - aitarget{target=players}
+    ]} @self ~onTimer:60 ?night
+  - skill{s=[
+    - aitarget{target=attacker}
+    ]} @self ~onTimer:60 ?day
+  - skill{s=[
+    - damage{a=3;pk=true}
+    ]} @self ~onTimer:10 ?inblock{b=WATER}
+
+  - skill:SandSkeleton_em_ExitCombat @self ~onTimer:60 ?!targetWithIn{d=28}
+
+  - cancelEvent{sync=true} @self ~onAttack
+  - skill{s=SandSkeleton_em_Attack} @target ~onTimer:10 ?incombat
+
+  - skill{s=SandSkeleton_em_Vanish} @self ~onDamaged =30%-60% 0.4
+  - skill{s=SandSkeleton_em_Vanish} @self ~onDamaged =30%-60% 0.7
+
+  - skill{s=[
+    - delay 0to10
+    - skill:SandSkeleton_em_ProjectileSlow
+    ]} @self ~onTimer:20 0.5 ?targetInLineOfSight
+
+  - setvariable{var=caster.rage;value="0";t=integer} @Self ~onSpawn
+  - setvariable{var=caster.ragestacks;value="4";t=integer} @Self ~onSpawn
+  - Aura{auraName=checkrunSandSkeleton_em_;onTick=SandSkeleton_em_runprotocolcheck;interval=14;duration=99999} @self ~onSpawn 1
+  
+
+
+  - randomskill{s=
+    [ state{s=hurt1} ],
+    [ state{s=hurt2} ],
+    [ state{s=hurt3} ],
+    [ state{s=hurt4} ]
+    } @self ~onDamaged
+
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.5;vs=0.5;y=0.25;a=20;repeat=25;repeati=1} @self ~onDeath
+  - randomskill{s=
+    [ state{s=death1} ],
+    [ state{s=death2} ]
+    } @self ~onDeath

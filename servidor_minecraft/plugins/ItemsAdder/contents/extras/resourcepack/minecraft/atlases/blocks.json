@@ -5,7 +5,13 @@
             "source": "entity",
             "prefix": "entity/"
         },
-        {   "type": "directory",
+        {
+            "type": "directory",
+            "source": "fflash",
+            "prefix": "fflash/"
+        },
+        {
+            "type": "directory",
             "source": "custom",
             "prefix": "custom/"
         }

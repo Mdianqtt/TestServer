@@ -1,0 +1,201 @@
+SandGolem_em_hp_check:
+  Cooldown: 9999
+  Conditions:
+  - playersinradius{a=>1;r=60} true
+  Skills:
+  - delay 5
+  - skill{s=SandGolem_em_hp_checkB} @pir{r=80} #MODIFY THE RANGE TO CHECK FOR PLAYERS
+SandGolem_em_hp_checkB:
+  Conditions:
+  Skills:
+  - setvariable{var=skill.amount_targets;val=<skill.targets>}
+  - setvariable{var=skill.basehealth;val=<caster.var.eichpee>}
+  - setmaxhealth{amount=<caster.var.eichpee>+(0.25*<skill.var.basehealth>)*<skill.var.amount_targets>;mode=SCALE} @self
+
+SandGolem_em_stepsound:
+  Conditions:
+  - stance{s=casting} false
+  - stance{s=normal} true
+  - onground true
+  Skills:
+  - blockstepsound{p=<random.float.1to1.2>;v=0.5} @selflocation{y=-0.3}
+  - effect:particles{p=SPLASH;a=15;hs=0.4;vs=0.4;Size=0.7} @Selflocation{y=0.1;conditions=[  - inblock{b=WATER,TALL_SEAGRASS,SEAGRASS,SEA_PICKLE} true ]}
+  - effect:particles{p=BUBBLE;a=5;speed=0.5;hs=0.3;vs=0.3;Size=0.9;y=0;repeat=3;repeatinterval=1} @Selflocation{y=0.1;conditions=[  - inblock{b=WATER,TALL_SEAGRASS,SEAGRASS,SEA_PICKLE} true ]}
+  - sound{soundcategory=HOSTILE;s=entity.generic.splash;p=<random.float.0.9to1.1>;v=0.6} @origin{y=0.1;conditions=[  - inblock{b=WATER,TALL_SEAGRASS,SEAGRASS,SEA_PICKLE} true ]}
+  - sound{soundcategory=HOSTILE;s=entity.hoglin.step;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+  - sound{soundcategory=HOSTILE;s=block.sand.break;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+  - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+  - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+  - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+  - s{soundcategory=HOSTILE;s=entity.turtle.shamble;p=0.7} @self 
+
+
+SandGolem_em_Attack:
+  Cooldown: 4
+  Conditions:
+  - stance{s=casting} false
+  - stance{s=normal} true
+  TargetConditions:
+  - distance{d=0to3.5} true
+  Skills:
+  - s{soundcategory=HOSTILE;s=entity.wither.hurt;p=<random.float.0.2to0.4>} @self
+  - setstance{stance=casting} @self
+  - potion{t=SLOW;l=99;d=33;p=false} @self
+  - state{s=laser;remove=true;lo=8} @self
+  - randomskill{s=
+    [  - state{s=attack_left} @Self],
+    [  - state{s=attack_right} @Self]
+    }
+  - look{headOnly=false;immediately=false;repeat=4;repeatInterval=1} @Targeted
+  - SyncYaw{target=yaw;repeat=4;repeatinterval=1} @Self
+  - delay 5
+  - spin{auraName=spin;d=28;v=0} @self
+  - delay 10
+  - s{soundcategory=HOSTILE;s=block.iron_door.close;v=1.3;p=<random.float.0.5to0.7>} @selfLocation 
+  - s{soundcategory=HOSTILE;s=block.wooden_door.close;v=2.3;p=<random.float.0.5to0.7>} @selfLocation 
+  - s{soundcategory=HOSTILE;s=block.wooden_door.close;v=2.3;p=<random.float.0.5to0.7>} @selfLocation 
+  - skill{s=[
+    - sound{soundcategory=HOSTILE;s=block.sand.break;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    ];repeat=6;repeati=1} @selfLocation{}
+  - totem{onStart=[
+      - basedamage{m=0.4;ignorearmor=true;preventimmunity=true;preventknockback=true} @ENO{radius=1.5;ignore=samefaction}
+      - basedamage{m=0.4;ignorearmor=false;preventimmunity=true;preventknockback=true} @ENO{radius=2.5;ignore=samefaction}
+      - e:p{p=BLOCK_CRACK;m=SAND;s=2;a=3} @BNO{r=3;na=false}
+      - blockwave{r=3;v=1.5;d=20} @BNO{r=1;na=true}]
+      ;onHit=SandGolem_em_Attack_hit;hr=3;vr=1;d=2} @forward{f=2;lockpitch=true}
+  
+  - delay 10
+  - setstance{stance=normal} @self
+SandGolem_em_Attack_hit:
+  Skills:
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.5;vs=0.5;a=100} @targeted
+  - basedamage{m=0.6} @targeted
+  - teleportTo{l=@TargetedLocation{y=-1}} @targeted
+
+SandGolem_em_LaserEye:
+  Cooldown: 12
+  Conditions:
+  - stance{s=casting} false
+  - stance{s=normal} true
+  TargetConditions:
+  - distance{d=7to25} true
+  - FieldOfView{angle=90;r=0} true
+  Skills:
+  - setstance{stance=casting} @self
+  - s{soundcategory=HOSTILE;s=entity.horse.breathe;p=<random.float.0.5to0.7>;v=3} @selfLocation{}
+  - s{soundcategory=HOSTILE;s=entity.horse.breathe;p=<random.float.0.5to0.7>;v=3} @selfLocation{}
+  - s{soundcategory=HOSTILE;s=block.fire.ambient;p=<random.float.0.7to0.9>;v=2} @selfLocation{}
+  - s{soundcategory=HOSTILE;s=block.fire.ambient;p=<random.float.0.7to0.9>;v=2} @selfLocation 
+  - s{soundcategory=HOSTILE;s=block.fire.ambient;p=<random.float.0.7to0.9>;v=2} @selfLocation{}
+  - potion{t=SLOW;l=99;d=60;p=false} @self
+  - state{s=attack_left;remove=true;lo=8} @self
+  - state{s=attack_right;remove=true;lo=8} @self
+  - state{s=stomp;remove=true;lo=8} @self
+  - state{s=laser} @self
+  - skill{s=[
+    - p{i=1;v=20;tyo=1.75;a=0.3;mr=3;sb=true;onEnd=[
+      - e:p{p=FLAME;d=true;s=0.35;a=1} @ModelPart{p=eye_particlemarker}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward
+    - p{i=1;v=20;tyo=1.75;a=0.3;mr=3;sb=true;onEnd=[
+      - e:p{p=FLAME;d=true;s=0.35;a=1} @ModelPart{p=eye_particlemarker}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward
+    - p{i=1;v=20;tyo=1.75;a=0.3;mr=3;sb=true;onEnd=[
+      - e:p{p=FLAME;d=true;s=0.35;a=1} @ModelPart{p=eye_particlemarker}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward
+    - p{i=1;v=20;tyo=1.75;a=0.3;mr=3;sb=true;onEnd=[
+      - e:p{p=FLAME;d=true;s=0.35;a=1} @ModelPart{p=eye_particlemarker}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward
+    - p{i=1;v=20;tyo=1.75;a=0.3;mr=3;sb=true;onEnd=[
+      - e:p{p=FLAME;d=true;s=0.35;a=1} @ModelPart{p=eye_particlemarker}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward
+    ];repeat=24;repeati=1}
+  - look{headOnly=false;immediately=false;repeat=14;repeatInterval=1} @Targeted
+  - SyncYaw{target=yaw;repeat=14;repeatinterval=1} @Self
+  - delay 15
+  - spin{auraName=spin;d=35;v=0;delay=0} @self
+  - delay 5
+  - s{soundcategory=HOSTILE;s=item.firecharge.use;p=0.5to0.8;v=3;repeat=6;repeati=4} @selflocation
+  - delay 5
+  - setVar{var=caster.ahead;type=FLOAT;v=10}
+  - setVar{var=caster.up;type=FLOAT;v=0}
+  - skill{s=[
+    - projectile{i=1;v=23;tyo=<caster.var.up>;sb=true;tickinterpolation=2;oT=[
+      - e:p{phs=0.1;vs=0.1;size=0.7;a=5} @Origin{y=-0.3}
+      - e:p{hs=0.1;vs=0.1;a=1;p=flame} @Origin{y=-0.3} 0.1
+      ];onEnd=[
+      - e:p{hs=0.1;vs=0.1;a=3;p=smoke}
+      - e:p{p=FLAME;hs=0.3;vs=0.1;repeat=2;repeati=2;a=4}
+      - skill{s=[
+        - blockmask{m=COAL_BLOCK}
+        - delay 40
+        - blockunmask
+        ]} @BNO{r=1}
+      ];onHit=[
+      - basedamage{m=0.8}
+      - ignite{d=40}
+      ];fo=true;origin=@ModelPart{p=eye_particlemarker}} @Forward{f=<caster.var.ahead>;y=caster.var.up>}
+    - addVar{var=caster.ahead;a=5}
+    - addVar{var=caster.up;a=0.2}
+    ];repeat=25;repeati=1}
+  - delay 20
+  - setstance{stance=normal} @self
+  
+SandGolem_em_Stomp:
+  Cooldown: 6
+  Conditions:
+  - stance{s=casting} false
+  - stance{s=normal} true
+  TargetConditions:
+  - distance{d=0to5} true
+  Skills:
+  - setstance{stance=casting} @self
+  - potion{t=SLOW;l=99;d=60;p=false}
+  - state{s=attack_left;remove=true;lo=8} @self
+  - state{s=attack_right;remove=true;lo=8} @self
+  - state{s=laser;remove=true;lo=8} @self
+  - state{s=stomp}
+  - s{soundcategory=HOSTILE;s=entity.turtle.shamble;p=0.6to0.9;repeat=24;repeati=1}
+  - e:p{p=BLOCK_DUST;m=SAND;hs=3.25;vs=0.25;a=160;repeat=24;repeati=1}
+  - e:p{p=BLOCK_DUST;m=SAND;hs=5.25;vs=0.25;a=60;repeat=24;repeati=1}
+  - delay 25
+  - s{soundcategory=HOSTILE;s=entity.generic.explode;v=1.3;p=<random.float.0.8to1.1>} @selfLocation 
+  - skill{s=[
+    - sound{soundcategory=HOSTILE;s=block.sand.break;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    - sound{soundcategory=HOSTILE;s=block.sand.hit;p=<random.float.0.9to1.1>;v=1.2} @selflocation{y=-0.3}
+    ];repeat=6;repeati=1} @selfLocation{}
+  - basedamage{m=1.2;preventknockback=true} @ENO{r=3}
+  - basedamage{m=0.6;preventknockback=true} @ENO{r=6}
+  - throw{v=9;vy=7} @ENO{r=8}
+  - e:p{p=BLOCK_CRACK;m=SAND;s=2;a=3} @BNO{r=4;na=false}
+  - blockwave{r=3;v=1.5;d=35} @Forward{f=3;y=0;lockpitch=true}
+  - projectile{i=1;bulletType=BLOCK;mat=sand;v=17to23;g=0.65;tyo=99;oS=[
+    - s{soundcategory=HOSTILE;s=entity.armadillo.brush;p=0.4to0.7}
+    ];oT=[
+    - e:p{p=BLOCK_DUST;m=SAND;hs=0.5;vs=0.5;a=2}
+    ];onEnd=[
+    - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=<random.float.0.4to0.7>}
+    - s{soundcategory=HOSTILE;s=block.sand.break;p=<random.float.0.4to0.7>}
+    - e:p{p=BLOCK_CRACK;m=SAND;s=2;a=3} @BNO{r=2;na=false}
+    - e:p{p=EXPLOSION_LARGE}
+    - basedamage{m=0.5;preventknockback=true} @ENO{r=2}
+    ]} @RLNC{r=15;minradius=4;a=6to12}
+  - delay 30
+  - setstance{stance=normal} @self
+
+
+SandGolem_em_EnterCombat:
+  Skills:
+  - threat{amount=30} @Targeted{r=50;sort=NEAREST}
+  - settarget @Targeted{r=50;sort=NEAREST}
+
+SandGolem_em_outofcombattrigger:
+  Conditions:
+  - targets{a=0} true
+  Skills:
+  - clearthreat @Self
+  - message{m="&e<caster.name> &cLOST INTEREST"} @PlayersNearOrigin{r=75} 0 #DEBUGMESSAGE 

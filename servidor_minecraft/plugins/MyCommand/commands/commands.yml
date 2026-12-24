@@ -16,7 +16,8 @@
 "barcodar":
  command: /barco
  register: true
- type: RUN_COMMAND
+ permission-required: false
+ type: RUN_CONSOLE
  runcmd:
  - /give $player boata 1
  allowed_wg_region:
@@ -24,10 +25,12 @@
 "tpsurvival":
  command: /survival
  register: true
- type: RUN_COMMAND
+ permission-required: false
+ type: RUN_CONSOLE
  runcmd:
- - /mv tp $player world
+ - /mv tp $player world1
  allowed_worlds:
+ - world1
  - world
  - Athenia
  - world_nether

@@ -1,0 +1,124 @@
+
+SandGolem_em_summoned:
+  Template: SandGolem_em
+  Drops:
+  - exp 50-65 1
+  - exp 50-65 1
+  Totem:
+    Head: chiseled_sandstone
+    Pattern:
+    - 0,2,0 chiseled_sandstone
+    - 1,1,0 sandstone_wall
+    - -1,1,0 sandstone_wall
+    - 0,1,0 redstone_block
+    - 0,0,0 sandstone
+    Replacement:
+    - 0,2,0 air
+    - 1,1,0 air
+    - -1,1,0 air
+    - 0,1,0 air
+    - 0,0,0 air
+
+SandGolem_em:
+  Template: em_SandVanillaMobs_Aggresive
+  Health: 500
+  Damage: 20
+  Modules:
+    ThreatTable: true
+  Faction: Desert
+  Options:
+    Silent: true
+    KnockbackResistance: 1
+    FollowRange: 40
+    MovementSpeed: 0.22
+    Despawn: PERSISTENT
+  BossBar:
+    Enabled: true
+    Title: 'Golem de Arena'
+    Range: 48
+    Color: YELLOW
+    Style: SEGMENTED_6
+  AITargetSelectors:
+  - attacker
+  AIGoalSelectors:
+  - meleeattack
+  - randomstroll
+  - randomLookAround
+  Drops:
+  - exp 150-165 1
+  - exp 150-165 1
+  - redstone 4to5 1
+  - chiseled_sandstone 3to5 1
+  - gold_ingot 5to7 0.7
+  - gold_ingot 5to7 0.7
+  - diamond 4to6 0.2
+  - diamond 4to6 0.4
+  Skills:
+
+  - model{m=em_sand_golem;scale=1.5} @self ~onSpawn
+  - model{m=em_sand_golem;scale=1.5} @self ~onLoad
+
+  - setstance{stance=normal} @self ~onSpawn
+
+  - setvariable{var=caster.eichpee;value="<caster.mhp>";t=integer} @Self ~onSpawn
+  - skill{s=SandGolem_em_hp_check} @Self ~onEntercombat
+
+  - skill:SandGolem_em_EnterCombat @self ~onDamaged ?~isPlayer
+  - skill{s=SandGolem_em_EnterCombat} @Playersinradius{r=16;ignore=creative} ~onTimer:24 ?!incombat
+
+  - DefaultState{type=WALK;state=walk_combat;li=3;lo=2} @self ~onEnterCombat
+  - DefaultState{type=WALK;state=walk;li=3;lo=2} @self ~onDropCombat
+  - DefaultState{type=IDLE;state=idle;li=3;lo=2} @self ~onDropCombat
+  - setspeed{speed=0.8;type=walking;delay=1} @self ~onSpawn
+  - setspeed{speed=1;type=walking} @self ~onEnterCombat
+  - setspeed{speed=0.8;type=walking} @self ~onDropCombat
+
+
+  - skill{s=SandGolem_em_outofcombattrigger;sync=false} @Playersinradius{r=40;ignore=samefaction} ~onTimer:10 0.6 ?incombat
+
+  - s{soundcategory=HOSTILE;s=entity.armadillo.unroll_finish;p=0.8} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.iron_golem.hurt;p=1.6} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.turtle.shamble;p=0.7} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.iron_golem.death;p=1.6} @self ~onDeath
+  - s{soundcategory=HOSTILE;s=block.chorus_flower.death;p=1} @self ~onDeath
+  - s{soundcategory=HOSTILE;s=entity.wither.hurt;p=0.5} @self ~onDeath
+  - e:p{p=CLOUD;hs=0.5;vs=0.3;a=30;delay=40} @Forward{f=-0.5} ~onDeath
+
+  - skill{s=[
+    - damage{a=1;pk=true}
+    ]} @self ~onTimer:10 ?inblock{b=WATER}
+
+
+  - cancelEvent{sync=true} @self ~onAttack
+  - skill:SandGolem_em_Attack @self ~onAttack
+  - skill:SandGolem_em_Attack @Target ~onTimer:10 0.5
+  - skill:SandGolem_em_LaserEye @Target ~onTimer:40 0.5
+  - skill{s=[
+    - delay 0to10
+    - skill{s=SandGolem_em_Stomp} @PIR{r=4;ignore=creative}
+    ]} ~onTimer:40 0.4 ?incombat{}
+  - randomskill{s=
+    [ skill:SandGolem_em_LaserEye ?!targetWithIn{d=7} ],
+    [ skill:SandGolem_em_Stomp ?playerWithIn{d=9} ]
+    ]} @self ~onTimer:60 ?targetInLineOfSight
+
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.25;vs=0.25;a=2} @ModelPart{p=left_arm} ~onTimer:2
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.25;vs=0.25;a=2} @ModelPart{p=right_arm} ~onTimer:2
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.25;vs=0.25;a=2} @ModelPart{p=left_leg} ~onTimer:2
+  - e:p{p=BLOCK_DUST;m=SAND;hs=0.25;vs=0.25;a=2} @ModelPart{p=right_leg} ~onTimer:2
+
+
+  - skill{s=[
+    - e:p{p=BLOCK_DUST;m=SAND;hs=1;vs=2.25;y=0.25;a=50}
+    - randomskill{s=
+      [ state{s=hurt1} ],
+      [ state{s=hurt2} ],
+      [ state{s=hurt3} ],
+      [ state{s=hurt4} ]
+      }
+    ]} @self ~onDamaged
+
+  - e:p{p=BLOCK_DUST;m=SAND;hs=1;vs=2.25;y=0.25;a=60;repeat=25;repeati=1} @self ~onDeath
+  - state{s=death} @self ~onDeath
+
+# 62580MRN

@@ -1,0 +1,127 @@
+CactusPikey_em_hp_check:
+  Cooldown: 9999
+  Conditions:
+  - playersinradius{a=>2;r=60} true
+  Skills:
+  - delay 5
+  - skill{s=CactusPikey_em_hp_checkB} @pir{r=80} #MODIFY THE RANGE TO CHECK FOR PLAYERS
+CactusPikey_em_hp_checkB:
+  Conditions:
+  Skills:
+  - setvariable{var=skill.amount_targets;val=<skill.targets>}
+  - setvariable{var=skill.basehealth;val=<caster.var.eichpee>}
+  - setmaxhealth{amount=<caster.var.eichpee>+(0.05*<skill.var.basehealth>)*<skill.var.amount_targets>;mode=SCALE} @self
+
+CactusPikey_em_hurt:
+  Skills:
+  - state{state=hurt1;lo=6;remove=true} @self
+  - state{state=hurt2;lo=6;remove=true} @self
+  - state{state=hurt3;lo=6;remove=true} @self
+  - state{state=hurt4;lo=6;remove=true} @self
+  - randomskill{s=[
+      - state{state=hurt1;li=0;lo=0} @self
+    ],
+      [
+      - state{state=hurt2;li=0;lo=0} @self
+    ],
+      [
+      - state{state=hurt4;li=0;lo=0} @self
+    ],
+      [
+      - state{state=hurt3;li=0;lo=0} @self
+    ]}
+CactusPikey_em_DropSmallPiece:
+  Skills:
+  - p{i=1;bulletType=MEG;model=em_cactuspikey_segment1_projectile;bulletscale=<caster.var.scale>;bmd=true;v=8to12;syo=0;sfo=0;hr=0.25;vr=0.25;bounce=true;g=0.7;se=false;sb=true;y=3;d=60;onEnd=[
+      - e:p{p=BLOCK_DUST;m=CACTUS;hs=0.2;vs=0.2;a=30}
+      - drop{i=CACTUS}
+      - e:p{p=CLOUD;hs=0.4;vs=0.4;a=20} @Origin
+      - s{soundcategory=HOSTILE;s=entity.puffer_fish.blow_out;p=1.3;v=0.8} @Origin
+      ];onBounce=[
+      - e:p{p=BLOCK_CRACK;m=CACTUS;hs=0.3;vs=0.2;a=20}
+      - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=0.65;v=0.8} @Origin
+      ]} @RLNO{r=8;a=1;y=12}
+
+
+CactusPikey_em_DropBigPiece:
+  Skills:
+  - p{i=1;bulletType=MEG;model=em_cactuspikey_segment2_projectile;bulletscale=<caster.var.scale>;bmd=true;v=7to11;syo=0;sfo=0;hr=0.25;vr=0.25;bounce=true;g=0.75;se=false;sb=true;y=3;d=60;onEnd=[
+      - e:p{p=BLOCK_DUST;m=CACTUS;hs=0.3;vs=0.3;a=60}
+      - drop{i=CACTUS}
+      - e:p{p=CLOUD;hs=0.4;vs=0.4;a=20} @Origin
+      - s{soundcategory=HOSTILE;s=entity.puffer_fish.blow_out;p=1.3}
+      ];onBounce=[
+      - e:p{p=BLOCK_CRACK;m=CACTUS;hs=0.3;vs=0.2;a=20}
+      - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=0.65;v=0.8} @Origin
+      ]} @RLNO{r=8;a=1;y=12}
+
+
+CactusPikey_em_DropHead:
+  Skills:
+  - p{i=1;bulletType=MEG;model=em_cactuspikey_head_projectile;syo=3.1875*<caster.var.scale> - 0.625*<caster.var.missingParts>;bulletscale=<caster.var.scale>;bmd=true;v=5to9;sfo=0;hr=0.25;vr=0.25;bounce=true;g=0.8;se=false;sb=true;y=3;d=60;onEnd=[
+      - e:p{p=BLOCK_DUST;m=CACTUS;hs=0.3;vs=0.3;a=60}
+      - e:p{p=cherry_leaves;hs=0.3;vs=0.3;a=20}
+      - e:p{p=CLOUD;hs=0.4;vs=0.4;a=20} @Origin
+      - drop{i=CACTUS}
+      - s{soundcategory=HOSTILE;s=entity.puffer_fish.blow_out;p=1.3}
+      ];onBounce=[
+      - e:p{p=BLOCK_CRACK;m=CACTUS;hs=0.3;vs=0.2;a=20}
+      - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=0.65;v=0.8} @Origin
+      ]} @RLNO{r=8;a=1;y=12}
+    
+CactusPikey_em_contact:
+  TargetConditions:
+  - hasaura{n=CactusPikey_em_contact_hit} false
+  - samefaction false
+  Skills:
+  - state{s=attack2} @self
+  - delay 3
+  - basedamage{m=1} @TargetedTarget
+  - Aura{auraName=CactusPikey_em_contact_hit;duration=8} @TargetedTarget
+
+
+CactusPikey_em_ShootPollen:
+  Conditions:
+  - hasaura{n=death} false
+  TargetConditions:
+  - samefaction false
+  Skills:
+  - s{soundcategory=HOSTILE;s=entity.creaking.freeze;p=<random.float.0.5to0.7>} @selflocation
+  - state{s=attack2} @self
+  - delay 7
+  - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=1.5to1.7;v=0.5;repeat=9;repeati=1} @selflocation
+  - s{soundcategory=HOSTILE;s=entity.snow_golem.shoot;p=1.5to1.7;v=0.5;repeat=9;repeati=1} @selflocation
+  
+  - projectile{i=1;bulletType=MEG;syo=3.1875*<caster.var.scale> - 0.625*<caster.var.missingParts>*<caster.var.scale>;
+    horizontalradius=0.6;verticalradius=0.6;highaccuracymode=true;hp=true;hnp=true;
+    hitConditions=[  - faction{faction=Desert} false ];
+    model=em_cactuspikey_sap_projectile;bmd=true;v=10to15;sfo=0;g=0.5;se=true;sb=true;d=60;oT=[
+    - e:p{p=FALLING_SPORE_BLOSSOM;y=0} 0.25
+    ];onEnd=CactusPikey_em_ShootPollen_end;onHit=CactusPikey_em_ShootPollen_hit;repeat=3;repeati=3} @RLNO{r=8;a=2;y=16}
+  - projectile{i=1;bulletType=MEG;syo=3.1875*<caster.var.scale> - 0.625*<caster.var.missingParts>*<caster.var.scale>;
+    horizontalradius=0.6;verticalradius=0.6;highaccuracymode=true;hp=true;hnp=true;
+    hitConditions=[  - faction{faction=Desert} false ];
+    model=em_cactuspikey_sap_projectile;bmd=true;v=10to15;sfo=0;tyo=10;g=0.8;se=true;sb=true;d=60;oT=[
+    - e:p{p=FALLING_SPORE_BLOSSOM;y=0} 0.25
+    ];onEnd=CactusPikey_em_ShootPollen_end;onHit=CactusPikey_em_ShootPollen_hit;repeat=2;repeati=4} @PIR{r=8} 
+  - projectile{i=1;bulletType=MEG;syo=3.1875*<caster.var.scale> - 0.625*<caster.var.missingParts>*<caster.var.scale>;
+    horizontalradius=0.6;verticalradius=0.6;
+    hitConditions=[  - faction{faction=Desert} false ];highaccuracymode=true;hp=true;hnp=true;
+    model=em_cactuspikey_sap_projectile;bmd=true;v=10to15;accuracy=0.95;sfo=0;tyo=1.5;vO=1;g=0.9;se=true;sb=true;d=60;oT=[
+    - e:p{p=FALLING_SPORE_BLOSSOM;y=0} 0.25
+    ];onEnd=CactusPikey_em_ShootPollen_end;onHit=CactusPikey_em_ShootPollen_hit;repeat=2;repeati=4} @Target
+
+CactusPikey_em_ShootPollen_hit:
+  Skills:
+  - s{soundcategory=HOSTILE;s=entity.turtle.shamble;p=1.1} @Origin
+  - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=<random.float.1.5to1.7>;v=0.5} @Origin
+  - s{soundcategory=HOSTILE;s=entity.turtle.egg_break;p=<random.float.1.5to1.7>;v=0.8} @Origin
+  - basedamage{m=1.2;origin=@projectileforward{f=1.5};fromorigin=true} @ENO{r=2;ignore=samefaction;useboundingbox=true}
+  - e:p{p=BLOCK_DUST;m=CACTUS;hs=0.25;vs=0.25}
+CactusPikey_em_ShootPollen_end:
+  Skills:
+  - s{soundcategory=HOSTILE;s=entity.turtle.shamble;p=1.1} @Origin
+  - s{soundcategory=HOSTILE;s=entity.armadillo.scute_drop;p=<random.float.1.5to1.7>;v=0.5} @Origin
+  - s{soundcategory=HOSTILE;s=entity.turtle.egg_break;p=<random.float.1.5to1.7>;v=0.8} @Origin
+  - basedamage{m=1.2;origin=@projectileforward{f=1.5};fromorigin=true} @ENO{r=2;ignore=samefaction;useboundingbox=true}
+  - e:p{p=BLOCK_DUST;m=CACTUS;hs=0.25;vs=0.25}

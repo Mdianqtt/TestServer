@@ -1,0 +1,47 @@
+ent_keeper_boss:
+  Type: HUSK
+  Display: 'Ent Keeper Boss'
+  Faction: ent
+  Health: 2000
+  Damage: 0
+  BossBar:
+    Enabled: true
+    Title: "Guardian del Bosque"
+    Range: 32
+    Color: RED
+    Style: SOLID
+  DamageModifiers:
+  - SUFFOCATION 0
+  - FALL 0
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - movetowardstarget
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Options:
+    NoDamageTicks: 10
+    MovementSpeed: 0.2
+    FollowRange: 32
+    KnockbackResistance: 1
+    Silent: true
+    Despawn: false
+    Invincible: false
+    PreventSunburn: true
+    PreventBlockInfection: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventJockeyMounts: true
+    MaxCombatDistance: 32
+  Skills: 
+  - skill{s=CancelEvent} @self ~onAttack
+  - model{mid=ent_keeper;n=false;step=1;usm=true} @self ~onSpawn
+  - model{mid=ent_keeper;n=false;step=1;usm=true} @self ~onLoad
+  - randomskill{skills=ent_keeper_combo_melee,ent_keeper_attack_spikes,ent_keeper_spikes,ent_keeper_ent_stomp} @self ~onTimer:85
+  - sound{s=entity.ravager.ambient;v=3;p=0.7} @self ~onTimer:180
+  - sound{s=entity.ravager.hurt;v=1;p=0.6} @self ~onDamaged
+  - sound{s=entity.ravager.death;v=2;p=0.7} @self ~onDeath
+
+# 79684KYIBD7D83ONIV8EP

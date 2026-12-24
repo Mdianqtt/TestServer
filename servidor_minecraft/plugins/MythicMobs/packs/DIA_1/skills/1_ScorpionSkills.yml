@@ -1,0 +1,144 @@
+SandScorpion_em_hp_check:
+  Cooldown: 9999
+  Conditions:
+  - playersinradius{a=>2;r=60} true
+  Skills:
+  - delay 5
+  - skill{s=SandScorpion_em_hp_checkB} @pir{r=80} #MODIFY THE RANGE TO CHECK FOR PLAYERS
+SandScorpion_em_hp_checkB:
+  Conditions:
+  Skills:
+  - setvariable{var=skill.amount_targets;val=<skill.targets>}
+  - setvariable{var=skill.basehealth;val=<caster.var.eichpee>}
+  - setmaxhealth{amount=<caster.var.eichpee>+(0.05*<skill.var.basehealth>)*<skill.var.amount_targets>;mode=SCALE} @self
+
+SandScorpion_em_Sting:
+  Cooldown: 1.2
+  Skills:
+  - look{headOnly=false;immediately=false;repeat=9;repeatInterval=1} @TargetedTarget
+  - SyncYaw{target=yaw;repeat=9;repeatInterval=1} @Self
+  - s{soundcategory=HOSTILE;s=entity.fishing_bobber.retrieve;p=1.3} @self
+  - potion{t=SLOW;l=99;d=10;p=false}
+  - state{s=attack1}
+  - delay 5
+  - s{soundcategory=HOSTILE;s=entity.armadillo.eat;p=1.3} @self
+  - s{soundcategory=HOSTILE;s=entity.armadillo.eat;p=1.3} @self
+  - s{soundcategory=HOSTILE;s=entity.armadillo.eat;p=1.3} @self
+  - baseDamage{multiplier=0.8} @target{conditions=[  - distance{d=<3} true   - hasaura{n=stung} false ]}
+  - baseDamage{multiplier=0.2;preventimmunity=true;preventknockback=true} @target{conditions=[  - distance{d=<3} true   - hasaura{n=stung} false ]}
+
+  - baseDamage{multiplier=0.3} @target{conditions=[  - distance{d=<3} true   - hasaura{n=stung} false ]}
+  - baseDamage{multiplier=0.1;preventimmunity=true;preventknockback=true} @target{conditions=[  - distance{d=<3} true   - hasaura{n=stung} false ]}
+
+  - Aura{auraName=stung;duration=7} @TargetedTarget
+  - potion{t=POISON;l=0;d=60;p=false} @target{conditions=[  - distance{d=<3} true ]}
+
+
+SandScorpion_em_Burrow:
+  Skills:
+  - onDamaged{
+      auraName=burrow;d=100;onHit=SandScorpion_em_Burrow_cancel;
+      cancelEvent=true;damagemultiplier=0} @self 
+  - cancelEvent{sync=true} @self
+  - potion{t=SLOW;l=99;d=20;p=false}
+  - delay <random.10to20>
+  - wait{until=[ onGround ]}
+
+  - stance{s=burrow} @self
+  - state{s=burrow} @self
+  - delay 13
+  - state{s=burrow;remove=true} @self
+  - state{s=burrow_loop} @self
+
+  - delay <random.40to100>
+  - skill:SandScorpion_em_Unburrow
+
+SandScorpion_em_Burrow_defensive:
+  Cooldown: 10
+  Skills:
+  - onDamaged{
+      auraName=burrow;d=100;onHit=SandScorpion_em_Burrow_cancel;
+      cancelEvent=true;damagemultiplier=0;onStart=[
+        - skill{s=SandScorpion_em_EnterCombat} @Trigger
+      ]} @self 
+  - cancelEvent{sync=true} @self
+  - potion{t=SLOW;l=99;d=20;p=false}
+  - wait{until=[ onGround ]}
+
+  - stance{s=burrow} @self
+  - state{s=burrow_loop} @self
+  - state{s=burrow2} @self
+  - delay 5
+  - delay <random.40to100>
+  - skill:SandScorpion_em_Unburrow
+SandScorpion_em_Burrow_cancel:
+  Skills:
+  - cancelEvent{sync=true} @self
+SandScorpion_em_Unburrow:
+  Skills:
+  - return ?!stance{s=burrow}
+  
+  - auraRemove{n=#pathing} @self
+  - auraRemove{n=burrow} @self
+
+  - stance{s=default}
+  - state{s=burrow_loop;remove=true} @self
+  - state{s=unburrow} @self
+
+  - s{soundcategory=HOSTILE;s=entity.silverfish.ambient;p=1.6;repeat=1;repeati=4} @self
+  - skill{s=[
+    - lunge{v=1;vy=0.5} @target
+    - look{headOnly=false;immediately=true;repeat=3;repeatInterval=1} @Targeted
+    - SyncYaw{target=yaw;repeat=3;repeatinterval=1} @Self
+    ]} 0.4
+  
+
+
+SandScorpion_em_EnterCombat:
+  Cooldown: 0.5
+  Conditions:
+  - targets{a=>0} true
+  TargetConditions:
+  - lineOfSight true
+  Skills:
+  - message{m="&eEntered Combat?";cd=1} @PIR{r=75} 0 #DEBUGMESSAGE
+  - return ?hasTag{t=in_combat}
+  - addTag{t=in_combat}
+
+  - setspeed{speed=1.4;type=walking} @self
+  - threat{amount=150} @TargetedTarget
+  - settarget @TargetedTarget
+  - state{s=aggression_loop;li=2} @self
+  - defaultstate{mid=em_scorpion_sand;type=idle;state=idle_combat}
+  - defaultstate{mid=em_scorpion_sand;type=walk;state=walk_combat}
+  
+  - skill{s=SandScorpion_em_rally} @MIR{r=8;t=em_SandScorpion;limit=5;sort=NEAREST} 1 ?DamageAmount{damageamount=>0}
+  - skill{s=SandScorpion_em_rally} @MIR{r=42;t=em_SandScorpion;limit=5;sort=NEAREST} 0.7 ?DamageAmount{damageamount=>0}
+
+  - skill{s=SandScorpion_em_rally} @MIR{r=30;t=em_SandScorpion;limit=3;sort=NEAREST} 0.45 ?!DamageAmount{damageamount=>0}
+SandScorpion_em_rally:
+  Conditions:
+  - hasaura{n=rallied} false
+  TargetConditions:
+  - samefaction true
+  Skills:
+  - state{s=rally}
+  - message{m="&ecasted rally"} @PIR{r=75} 0 #DEBUGMESSAGE
+  - Aura{auraName=rallied;duration=100} @TargetedTarget
+  - Aura{auraName=rallied;duration=200} @Self
+  - Aura{auraName=targetable;duration=20} @Trigger
+  - sudoskill{s=[
+    - threat{amount=150} @PIR{r=50;sort=NEAREST;conditions=[  - hasaura{n=targetable}]}
+    - settarget @PIR{r=50;sort=NEAREST;conditions=[  - hasaura{n=targetable}]}
+    ];cat=false} 
+
+SandScorpion_em_outofcombattrigger:
+  Conditions:
+  - targets{a=0} true
+  Skills:
+  - state{s=aggression_loop;l0=2;remove=true} @self
+  - clearthreat @Self
+  - message{m="&e<caster.name> &cLOST INTEREST"} @PlayersNearOrigin{r=75} 0 #DEBUGMESSAGE 
+  - DefaultState{type=WALK;state=walk} @self ?!incombat
+  - DefaultState{type=IDLE;state=idle} @self ?!incombat
+  - setspeed{speed=0.8;type=walking;delay=1} @self ?!incombat

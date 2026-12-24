@@ -1,0 +1,81 @@
+
+
+
+#em_Sand_AddBugs:
+  #Action: REPLACE
+  #Type: GoldenScarab_em
+  #Chance: 0.2
+  #Worlds: xd
+  #Priority: 2
+  #Biomes: desert
+  #Conditions:
+  #- outside true
+  #- mobsinradius{t=GoldenScarab_em;a=<4;r=60} true
+
+#em_Sand_AddScorpions_night:
+  #Action: ADD
+  #Type: em_SandScorpion
+  #Chance: 0.5
+  #Worlds: xd
+  #PositionType: LAND
+  #Biomes: desert,badlands,eroded_badlands
+  #Conditions:
+  #- (night true || dusk true) true
+  #- mobsinradius{t=em_SandScorpion,GoldenScarab_em;a=<5;r=24} true
+
+#em_Sand_AddScorpions_day:
+  #Action: ADD
+  #Type: em_SandScorpion
+  #Chance: 0.2
+  #Worlds: xd
+  #PositionType: LAND
+  #Biomes: desert
+  #Conditions:
+  #- (night true || dusk true) false
+  #- mobsinradius{t=em_SandScorpion,GoldenScarab_em;a=<3;r=64} true
+
+#em_Sand_AddScorpions_day_badlands:
+  #Action: ADD
+  #Type: em_SandScorpion
+  #Chance: 0.1
+  #Worlds: xd
+  #PositionType: LAND
+  #Biomes: badlands,eroded_badlands
+  #Conditions:
+  #- (night true || dusk true) false
+  #- mobsinradius{t=em_SandScorpion,GoldenScarab_em;a=<3;r=80} true
+
+
+#em_Sand_AddPikeys:
+  #Action: ADD
+  #Type: CactusPikey_em
+  #Chance: 0.5
+  #Worlds: xd
+  #Biomes: desert,badlands,eroded_badlands
+  #Conditions:
+  #- mobsinradius{t=CactusPikey_em;a=<2;r=24} true
+  #- outside true
+
+#em_Sand_ReplaceSkeletons:
+  #Action: REPLACE
+  #Type: SandSkeleton_em
+  #Chance: 1
+  #Priority: 1
+  #Worlds: xd
+  #Biomes: desert,badlands,eroded_badlands
+  #Conditions:
+  #- mobtype{type=SKELETON}
+
+#em_Sand_Golem:
+  #Action: ADD
+  #Type: SandGolem_em
+  #Worlds: xd
+  #Cooldown: 300
+  #Chance: 1
+  #Biomes: desert
+  #Structures:
+  #- minecraft:desert_pyramid
+  #- minecraft:ruined_portal_desert
+  #Conditions:
+  #- mobsinradius{t=SandGolem_em;a=<1;r=64} true
+  #- mobsinradius{t=Villager;a=>0;r=64} false

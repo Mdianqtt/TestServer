@@ -1,0 +1,61 @@
+Events:
+  iniciar_rotacion_anuncios:
+    type: server_start
+    actions:
+      default:
+      - 'call_event: rotacion_anuncios'
+
+  rotacion_anuncios:
+    type: call
+    actions:
+      default:
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'to_all: message: &b&lSURVIVAL BETA &8» &f¡Bienvenido a la beta del Survival!'
+      - 'to_all: message: &7Usa &e/spawn &7para volver a este lugar y &e/survival &7para comenzar tu aventura.'
+      - 'to_all: message: &7Consigue un barco con &e/barco&7, elige un trabajo con &e/jobs &7y acepta misiones con &e/quests&7.'
+      - 'to_all: message: &a¡Explora, progresa y disfruta la experiencia!'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'wait_ticks: 18000'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'to_all: message: &c&l¿ENCONTRASTE UN BUG? &8» &f¡Ayúdanos a mejorar!'
+      - 'to_all: message: &7Si descubres cualquier error, anomalía o comportamiento inesperado,'
+      - 'to_all: message: &7repórtalo en nuestro &bDiscord&7 con todos los detalles que puedas.'
+      - 'to_all: message: &7Tu aviso nos ayuda a corregirlo y a que la beta funcione mejor para todos.'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'wait_ticks: 18000'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'to_all: message: &d&l¡QUEREMOS LEERTE! &8» &fComparte tus ideas'
+      - 'to_all: message: &7¿Tienes una sugerencia para mejorar el servidor o hacer la aventura más divertida?'
+      - 'to_all: message: &7Cuéntanos qué cambiarías, qué añadirías o qué te gustaría probar.'
+      - 'to_all: message: &dTodas las sugerencias se reciben en nuestro Discord. ¡Tu opinión cuenta!'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'wait_ticks: 18000'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'to_all: message: &6&lAVISO DE BETA &8» &fLa aventura todavía está en desarrollo'
+      - 'to_all: message: &7Esta es una beta: el servidor aún no es la versión terminada'
+      - 'to_all: message: &7ni representa el estado del Survival completo o su Día 1.'
+      - 'to_all: message: &7Puede haber cambios, ajustes y novedades mientras seguimos trabajando.'
+      - 'to_all: message: &e¡Gracias por jugar, probar y acompañarnos durante esta etapa!'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'wait_ticks: 18000'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'to_all: message: &5&lDESAFÍO DE LOS TRES JEFES &8»'
+      - 'to_all: message: &7Busca y derrota a los tres jefes repartidos por el mapa.'
+      - 'to_all: message: &7Cuando uno esté a poca vida, toma una captura donde se vea tu usuario.'
+      - 'to_all: message: &7Envía la captura como prueba y recibirás una recompensa en el Survival completo.'
+      - 'to_all: message: &8&m----------------------------------------'
+      - 'wait_ticks: 18000'
+      - 'call_event: rotacion_anuncios'
+
+  bienvenida_al_entrar:
+    type: player_join
+    actions:
+      default:
+      - 'message: &8&m----------------------------------------'
+      - 'message: &b&l¡BIENVENIDO A LA BETA DEL SURVIVAL!'
+      - 'message: &7Nos alegra tenerte aquí, &f%player%&7. ¡Tu aventura comienza ahora!'
+      - 'message: &7Para regresar a este lugar usa &e/spawn&7; para ir al Survival, &e/survival&7.'
+      - 'message: &7Consigue un barco con &e/barco&7, elige tu trabajo con &e/jobs'
+      - 'message: &7y descubre nuevas aventuras aceptando misiones con &e/quests&7.'
+      - 'message: &a¡Explora a tu ritmo y disfruta la beta!'
+      - 'message: &8&m----------------------------------------'

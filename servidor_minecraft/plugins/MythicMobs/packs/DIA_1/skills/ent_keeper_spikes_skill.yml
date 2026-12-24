@@ -1,0 +1,16 @@
+CancelEvent:
+  Conditions:
+  - incombat true
+  Skills:
+  - CancelEvent @self
+  
+ent_keeper_spikes_summoned:
+  Skills:
+  - CancelEvent @self
+  - state{model=ent_spike;state=spawn} @self
+  - lockmodel @self
+  - delay 5
+  - damage{a=17;is=true;pk=true} @LivingInRadius{r=7;ignore=samefaction}
+  - throw{v=15;vy=7} @LivingInRadius{r=7;ignore=samefaction}
+  - delay 35
+  - remove @self

@@ -1,0 +1,91 @@
+Steel_Raider_Shield:
+  Id: SHIELD
+  Model: 57
+  Display: '<#9999ff>S<#998fff>t<#9986ff>e<#997cff>e<#9973ff>l <#9969ff>R<#9960ff>a<#9956ff>i<#994dff>d<#9943ff>e<#9939ff>r <#9930ff>S<#9926ff>h<#991dff>i<#9913ff>e<#990aff>l<#9900ff>d'
+  Attributes:
+    MainHand:
+      Damage: 3
+      AttackSpeed: -0.725
+  Options:
+    Unbreakable: true
+  Hide:
+  - ATTRIBUTES
+  Lore:
+  - " "
+  - "&7▸ &fAbilities:"
+  - "  &7Knocks back your enemies when you block."
+  - " "
+  Skills:
+  - skill{s=SR_Shield_Knock} @trigger ~onDamaged
+  
+  
+Steel_Raider_Hammer:
+  Id: IRON_AXE
+  Model: 767600
+  Display: '<#9999ff>S<#998fff>t<#9986ff>e<#997cff>e<#9973ff>l <#9969ff>R<#9960ff>a<#9956ff>i<#994dff>d<#9943ff>e<#9939ff>r <#9930ff>H<#9926ff>a<#991dff>m<#9913ff>m<#990aff>e<#9900ff>r'
+  Attributes:
+    MainHand:
+      Damage: 14
+      AttackSpeed: -0.625
+  Options:
+    Unbreakable: true
+    Hide:
+    - ATTRIBUTES
+  Lore:
+  - " "
+  - "&7▸ &fAttributes:"
+  - " "
+  - "  &7➥ Attack damage &8>> &c14 ❤"
+  - " "
+  - "&7▸ &fAbilities:"
+  - " "
+  - "  &fShift + LMB &8>| <#9999ff>Heavy Strike"
+  - "    &7➥ Knocks an enemy into the air. Cooldown 20 seconds."
+  - " "
+  - "  &fRMB &8>| <#9999ff>Air Smash"
+  - "    &7➥ You jump into the air and hit hard on the ground. Cooldown 40 seconds."
+  - " "
+  Skills:
+  - skill{s=SR_Hammer_Heavy_Attack} @self ~onAttack
+  - skill{s=SR_Hammer_Heavy_Attack_CD_Substract} @self ~onTimer:20
+  
+  - skill{s=SR_Hammer_Air_Smash} @self ~onUse
+  - skill{s=SR_Hammer_Air_Smash_CD_Substract} @self ~onTimer:20
+  - skill{s=SR_Hammer_Air_Smash_Land} @self ~onTimer:3
+  
+  
+sr_hammer_rift_1_1:
+  Id: feather
+  Display: "&6"
+  Model: 56780
+  Hide:
+  - ATTRIBUTES
+  
+sr_hammer_rift_1_2:
+  Id: feather
+  Display: "&6"
+  Model: 56781
+  Hide:
+  - ATTRIBUTES
+  
+sr_hammer_rift_1_3:
+  Id: feather
+  Display: "&6"
+  Model: 56782
+  Hide:
+  - ATTRIBUTES
+  
+sr_hammer_rift_1_4:
+  Id: feather
+  Display: "&6"
+  Model: 56783
+  Hide:
+  - ATTRIBUTES
+  
+sr_hammer_rift_1_5:
+  Id: feather
+  Display: "&6"
+  Model: 56784
+  Hide:
+  - ATTRIBUTES
+# 2900755588391688365148

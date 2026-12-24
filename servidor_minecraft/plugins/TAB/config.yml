@@ -13,7 +13,7 @@ header-footer:
   - ''
   - <#FFFFFF>&m                                                </#FFFF00>
   per-world:
-    world1:
+    world:
       header:
       - an example of world with custom
       footer:

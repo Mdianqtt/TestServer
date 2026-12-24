@@ -1,0 +1,45 @@
+
+em_SandVanillaMobs_Base:
+  Type: VINDICATOR
+  Equipment:
+  - AIR:5
+  - AIR:4
+  - AIR:3
+  - AIR:2
+  - AIR:1
+  - AIR:0
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  Options:
+    PreventSunburn: true
+    PreventOtherDrops: true
+    FollowRange: 16
+  Skills:
+  - equip{i=AIR:0} @self ~onSpawn
+  - equip{i=AIR:5} @self ~onSpawn
+
+em_SandVanillaMobs_Neutral:
+  Template: em_SandVanillaMobs_Base
+  AITargetSelectors:
+  - attacker
+  AIGoalSelectors:
+  - meleeattack
+  - randomstroll
+  - randomLookAround
+  Skills:
+  - cancelEvent{forcesync=true} ~onAttack
+
+em_SandVanillaMobs_Aggresive:
+  Template: em_SandVanillaMobs_Base
+  AITargetSelectors:
+  - players
+  - attacker
+  AIGoalSelectors:
+  - meleeattack
+  - randomstroll
+  Modules:
+    ThreatTable: true
+  Skills:
+  - cancelEvent{forcesync=true} ~onAttack

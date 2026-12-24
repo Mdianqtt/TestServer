@@ -56,7 +56,6 @@ Events:
     actions:
       default:
       - 'hide_join_message: true'
-      - 'to_all: message: %luckperms_prefix% %player% ha entrado'
   jugador_leave:
     type: player_leave
     actions:

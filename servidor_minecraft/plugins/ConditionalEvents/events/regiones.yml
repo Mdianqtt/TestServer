@@ -2,9 +2,43 @@ Events:
   castillo_entrar:
     type: wgevents_region_enter
     conditions:
-    - '%region% == castillo'
+    - '%region% == castillo1'
     actions:
       default:
       - "title: 20;60;20;&6Zona Cero;&7Spawn"
-
+  GolemdeArena:
+    type: wgevents_region_enter
+    conditions:
+    - '%region% == golemdearena'
+    actions:
+      default:
+      - "title: 20;60;20;&6Golem de Arena;&7Tier I"
+  GolemdeArena2:
+    type: wgevents_region_enter
+    conditions:
+    - '%region% == golemdearena2'
+    actions:
+      default:
+      - "title: 20;60;20;&6Golem de Arena;&7Tier I"
+  CaballeroDeAcero:
+    type: wgevents_region_enter
+    conditions:
+    - '%region% == caballerodeacero'
+    actions:
+      default:
+      - "title: 20;60;20;&6Caballero De Acero;&7Tier II"
+  CaballeroDeAcero2:
+    type: wgevents_region_enter
+    conditions:
+    - '%region% == caballerodeacero2'
+    actions:
+      default:
+      - "title: 20;60;20;&6Caballero De Acero;&7Tier II"
+  GuardianDelBosque:
+    type: wgevents_region_enter
+    conditions:
+    - '%region% == guardiandelbosque'
+    actions:
+      default:
+      - "title: 20;60;20;&6Guardian Del Bosque;&7Tier II"
   

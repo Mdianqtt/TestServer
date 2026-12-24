@@ -1,0 +1,102 @@
+Steel_Raider:
+  Type: vindicator
+  Display: "&5Steel Raider"
+  Health: 1500
+  Damage: 0
+  Armor: 5
+  Faction: Robot
+  Drops:
+  - IRON_INGOT 24 1
+  - exp 240 1
+  AITargetSelectors:
+  - attacker
+  - target
+  AIGoalSelectors:
+  - meleeattack
+  - randomLookAround
+  Options:
+    AlwaysShowName: false
+    MovementSpeed: 0.2
+    FollowRange: 32
+    Silent: True
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventMobKillDrops: true
+    Collidable: false
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: 'Caballero de Acero'
+    Range: 48
+    Color: PURPLE
+    Style: SEGMENTED_6
+  DamageModifiers:
+  - SUFFOCATION -1
+  - FALL -1
+  - POISON -1
+  - BLOCK_EXPLOSION -1
+  - ENTITY_EXPLOSION -1
+  - DROWNING -1
+  - WITHER -1
+  - FIRE -1
+  - FIRE_TICK -1
+  - LAVA -1
+  - LIGHTNING -1
+  Skills:
+  
+  - model{mid=steel_raider;n=false;mt=true;ko=true;damagetint=true} @Self ~onSpawn
+  - model{mid=steel_raider;n=false;mt=true;ko=true;damagetint=true} @Self ~onTimer:100
+  - setAI{ai=false} @Self ~onSpawn
+  
+  - setVariable{var=caster.stay;value=0} @Self ~onSpawn
+  - setVariable{var=caster.run;value=0} @Self ~onSpawn
+  - setVariable{var=caster.stay;value=1;delay=100} @Self ~onSpawn
+  - setVariable{var=caster.as;value=0} @Self ~onSpawn
+  - setVariable{var=caster.air;value=0} @Self ~onSpawn
+  
+  - setVariable{var=caster.shield;value=1} @Self ~onSpawn
+  
+  - skill{s=SR_Apply_Fight_State} @Self ~onTimer:20
+  - skill{s=SR_Cancel_Damage_Idle;sync=true} @self ~onDamaged
+  - skill{s=SR_Drop_Shield} @self ~onDamaged <30%
+  
+  - skill{S=SR_Attack} @self ~onAttack
+  - skill{S=SR_Attack_Cancel;sync=true} @self ~onAttack
+  
+  - skill{s=SR_Block_Damage;sync=true} @self ~onDamaged 0.5
+  
+  - skill{s=SR_State_Walk} @Self ~onTimer:10
+  - skill{s=SR_State_Walk_Force} @Self ~onTimer:10
+  - skill{s=SR_State_Dash} @Self ~onTimer:10
+  
+  - skill{s=SR_Attack_Air_Jump} @Self ~onTimer:200 0.8
+  - skill{s=SR_Attack_Air_Land} @Self ~onTimer:2
+  
+  - skill{s=SR_Death} @Self ~onDeath
+  
+  
+sr_hammer_rift_1:
+  Type: ARMOR_STAND
+  Pose:
+      Head: 0,0,0
+  Options:
+    Marker: true
+    Small: false
+    Invisible: true
+    Invincible: true
+  Skills:
+  - equip{item=sr_hammer_rift_1_1:4;delay=1} ~onSpawn
+  - equip{item=sr_hammer_rift_1_2:4;delay=2} ~onSpawn
+  - equip{item=sr_hammer_rift_1_3:4;delay=3} ~onSpawn
+  - equip{item=sr_hammer_rift_1_4:4;delay=4} ~onSpawn
+  - equip{item=sr_hammer_rift_1_5:4;delay=5} ~onSpawn
+  
+  - equip{item=sr_hammer_rift_1_4:4;delay=30} ~onSpawn
+  - equip{item=sr_hammer_rift_1_3:4;delay=33} ~onSpawn
+  - equip{item=sr_hammer_rift_1_2:4;delay=37} ~onSpawn
+  - equip{item=sr_hammer_rift_1_1:4;delay=42} ~onSpawn
+  
+  
+
+  - remove{delay=43} @self ~onSpawn
+# 958H0JDGULD2N6O

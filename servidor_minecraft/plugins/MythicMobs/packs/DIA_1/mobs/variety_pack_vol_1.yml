@@ -224,14 +224,14 @@ vp1_scorpid:
   Options:
     Silent: true
     PreventOtherDrops: true
-    Despawn: false
+    Despawn: true
     KnockbackResistance: 1
   Drops:
   - scorpid_tail 1 1
   Skills:
   - CancelEvent @self ~onInteract
   - model{m=vp1_scorpid;usm=true;step=1;lp=true;h=true} @self ~onSpawn
-  - model{mvp1_scorpid;usm=true;step=1;lp=true;h=true} @self ~onLoad
+  - model{m=mvp1_scorpid;usm=true;step=1;lp=true;h=true} @self ~onTimer:100
   - BodyClamp{mh=15;mb=15;rde=60;rdu=60} @self ~onSpawn
   - BodyClamp{mh=15;mb=15;rde=60;rdu=60} @self ~onLoad
   - skill{s=vp1_scorpid_attack_sync;sync=true} @self ~onAttack

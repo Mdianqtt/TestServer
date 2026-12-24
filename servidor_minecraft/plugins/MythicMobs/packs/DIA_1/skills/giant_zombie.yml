@@ -1,0 +1,105 @@
+
+#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+
+giantzombieATTACKsync:
+  Skills:
+  - CancelEvent @self
+  - skill{s=giantzombieATTACK} @self
+  
+giantzombieATTACK:
+  Cooldown: 3
+  Skills:
+  - velocity{m=set;x=0;y=0;z=0;repeat=20;repeatInterval=1} @self
+  - state{s=attack} @self
+  - delay 20
+  - sound{s=entity.wither.break_block;v=1;sc=HOSTILE} @self
+  - effect:particles{particle=block;m=dirt;amount=20;hS=1;vS=0.25;speed=0} @forward{f=1}
+  - skill{s=giantzombieATTACKdamage} @target
+  
+giantzombieATTACKdamage:
+  Conditions:
+  - targetwithin{d=3} true
+  Skills:
+  - damage{a=10}
+  
+giantzombieDEATH:
+  Skills:
+  - delay 55
+  - sound{s=entity.zombie.death;v=1;sc=HOSTILE} @self
+  - effect:particles{particle=cloud;amount=200;hS=1;vS=1;speed=0} @self
+
+giantzombieSUMMON:
+  Skills:
+  - skill{s=giantzombieSUMMONSPOT1} @target
+  - skill{s=giantzombieSUMMONSPOT2} @target
+  - skill{s=giantzombieSUMMONSPOT3} @target
+  - skill{s=giantzombieSUMMONSPOT4} @target 0.5
+  - skill{s=giantzombieSUMMONSPOT5} @target 0.5
+
+giantzombieSUMMONSPOT1:
+  Skills:
+  - setVarLoc{n=caster.zombieSummonSpot1;v=@RLNTL{r=9.25;minr=2;onsurface=true}} @target
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;y=0.1;z=0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=-0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=-0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=-0.53;y=0.1;z=-0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;y=0.1;z=-0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot1;x=0.53;y=0.1;z=-0.53}
+  - summon{t=giantzombieMINION;a=1;delay=20} @VariableLocation{var=caster.zombieSummonSpot1}
+
+giantzombieSUMMONSPOT2:
+  Skills:
+  - setVarLoc{n=caster.zombieSummonSpot2;v=@RLNTL{r=9.25;minr=2;onsurface=true}} @target
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;y=0.1;z=0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=-0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=-0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=-0.53;y=0.1;z=-0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;y=0.1;z=-0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot2;x=0.53;y=0.1;z=-0.53}
+  - summon{t=giantzombieMINION;a=1;delay=20} @VariableLocation{var=caster.zombieSummonSpot2}
+
+giantzombieSUMMONSPOT3:
+  Skills:
+  - setVarLoc{n=caster.zombieSummonSpot3;v=@RLNTL{r=9.25;minr=2;onsurface=true}} @target
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;y=0.1;z=0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=-0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=-0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=-0.53;y=0.1;z=-0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;y=0.1;z=-0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot3;x=0.53;y=0.1;z=-0.53}
+  - summon{t=giantzombieMINION;a=1;delay=20} @VariableLocation{var=caster.zombieSummonSpot3}
+
+giantzombieSUMMONSPOT4:
+  Skills:
+  - setVarLoc{n=caster.zombieSummonSpot4;v=@RLNTL{r=9.25;minr=2;onsurface=true}} @target
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;y=0.1;z=0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=-0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=-0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=-0.53;y=0.1;z=-0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;y=0.1;z=-0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot4;x=0.53;y=0.1;z=-0.53}
+  - summon{t=giantzombieMINION;a=1;delay=20} @VariableLocation{var=caster.zombieSummonSpot4}
+
+giantzombieSUMMONSPOT5:
+  Skills:
+  - setVarLoc{n=caster.zombieSummonSpot5;v=@RLNTL{r=9.25;minr=2;onsurface=true}} @target
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;y=0.1;z=0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=-0.53;y=0.1;z=0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=-0.75;y=0.1}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=-0.53;y=0.1;z=-0.53}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;y=0.1;z=-0.75}
+  - effect:particles{p=dust;color=0,255,0;amount=1;speed=0;size=1} @VariableLocation{var=caster.zombieSummonSpot5;x=0.53;y=0.1;z=-0.53}
+  - summon{t=giantzombieMINION;a=1;delay=20} @VariableLocation{var=caster.zombieSummonSpot5}

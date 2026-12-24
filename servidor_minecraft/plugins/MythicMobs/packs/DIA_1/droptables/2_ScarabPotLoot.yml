@@ -1,0 +1,7 @@
+
+GoldenScarab_emPotLoot:
+  Drops:
+  - emerald 0to3
+  - cobweb 0to1
+  - bone 0to2
+  - gold_nugget 2to4

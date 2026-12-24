@@ -9,6 +9,11 @@
 		{"predicate": {"custom_model_data":5402}, "model": "cod_model/slam_fx_3"},
 		{"predicate": {"custom_model_data":5403}, "model": "cod_model/slam_fx_4"},
 		{"predicate": {"custom_model_data":5404}, "model": "cod_model/slam_fx_5"},
-		{"predicate": {"custom_model_data":5405}, "model": "cod_model/slam_fx_6"}
+		{"predicate": {"custom_model_data":5405}, "model": "cod_model/slam_fx_6"},
+		{"predicate": {"custom_model_data":56780}, "model": "lunar_studios:fflash/steel_raider/hammer_rift_1_1"},
+		{"predicate": {"custom_model_data":56781}, "model": "lunar_studios:fflash/steel_raider/hammer_rift_1_2"},
+		{"predicate": {"custom_model_data":56782}, "model": "lunar_studios:fflash/steel_raider/hammer_rift_1_3"},
+		{"predicate": {"custom_model_data":56783}, "model": "lunar_studios:fflash/steel_raider/hammer_rift_1_4"},
+		{"predicate": {"custom_model_data":56784}, "model": "lunar_studios:fflash/steel_raider/hammer_rift_1_5"}
     ]
 }

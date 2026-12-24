@@ -1,0 +1,668 @@
+SR_Apply_Fight_State:
+  Conditions:
+  - variableEquals{var=caster.stay;value=1} true
+  - playersinradius{a=>0;r=5}
+  Skills:
+  
+  - effect:particles{particle=portal;amount=35;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=body}
+  - effect:sound{s=lunar_studios:sr.spawn;v=7.0}
+  
+  - state{mid=steel_raider;s=fight;li=3;lo=3}
+  
+  - setVariable{var=caster.stay;value=2}
+  
+  - delay 40
+  
+  
+  - runaigoalselector{goal=clear}
+  - runaigoalselector{goal=meleeattack}
+  - runaigoalselector{goal=randomLookAround}
+  - runaitargetselector{target=players}
+  - setAI{ai=true}
+  - setspeed{speed=0.4;type=walking}
+  - defaultstate{m=steel_raider;t=walk;s=walk_fight}
+  - defaultstate{m=steel_raider;t=idle;s=idle_fight}
+  
+  - effect:particles{particle=reverse_portal;amount=35;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=body}
+  
+  - delay 10
+  
+  - potionclear{}
+  
+  - setVariable{var=caster.stay;value=3}
+  
+
+SR_Cancel_Damage_Idle:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} false
+  Skills:
+  - CancelEvent
+  
+  
+SR_Block_Damage:
+  Conditions:
+  - targetinlineofsight{} true
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.shield;value=1} true
+  Skills:
+  - CancelEvent
+  - state{mid=steel_raider;s=block;li=3;lo=3;sp=3}
+  - delay 2
+  
+  - effect:particles{particle=crit;amount=20;hS=0.7;vS=0.7;speed=0.3} @ModelPart{m=steel_raider;p=shield}
+  - effect:sound{s=entity.zombie.attack_iron_door;v=7.0}
+  
+  - setVariable{var=caster.stay;value=3}
+  
+   
+SR_Drop_Shield:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.shield;value=1} true
+  - variableEquals{var=caster.as;value=0} true
+  - variableEquals{var=caster.air;value=0} true
+  - variableEquals{var=caster.run;value=0} true
+  Skills:
+  - setspeed{speed=0;type=walking}
+  - setVariable{var=caster.as;value=1}
+  
+  - setVariable{var=caster.shield;value=0}
+  - state{mid=steel_raider;s=hurt;li=3;lo=3;speed=0.5}
+  - effect:sound{s=lunar_studios:sr.hurt;v=7.0}
+  - delay 2
+  - effect:particles{particle=reverse_portal;amount=15;hS=0.3;vS=0.3;speed=0.4} @ModelPart{m=steel_raider;p=shield}
+  - delay 20 
+  - partvisibility{m=steel_raider;p=shield;v=false}
+  - delay 20
+  
+  - setspeed{speed=1.2;type=walking}
+  - setVariable{var=caster.as;value=0}
+  
+  
+SR_Shield_Knock:
+  Conditions:
+  - blocking{} true
+  - score{obj=sr_cd_s;v=0} true
+  Skills:
+  - modifytargetscore{obj=sr_cd_s;a=SET;v=1}
+
+  
+  - effect:particles{particle=reverse_portal;amount=15;hS=0.3;vS=0.3;speed=0.4} @Forward{f=0.4;y=1.3}
+  - effect:sound{s=entity.zombie.attack_iron_door;v=7.0}
+  - velocity{m=add;x=0;y=0.3;z=0}
+  - delay 1
+  - throw{velocity=14;velocityY=0}
+  
+  - delay 10
+  - modifytargetscore{obj=sr_cd_s;a=SET;v=0}
+  
+  
+  
+  
+SR_Death:
+  Skills:
+  - partvisibility{m=steel_raider;p=shield;v=false}
+  
+  - partvisibility{m=steel_raider;p=hammer;v=false}
+  
+  - delay 5
+  - effect:sound{s=lunar_studios:sr.death;v=7.0}
+  - effect:particles{particle=reverse_portal;amount=50;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=body}
+  
+  - delay 20
+  - effect:particles{particle=explosion_large;amount=1;hS=0.0;vS=0.0;speed=0.3} @ModelPart{m=steel_raider;p=body}
+  - delay 5
+  - effect:particles{particle=explosion_large;amount=1;hS=0.0;vS=0.0;speed=0.3} @ModelPart{m=steel_raider;p=right_hand}
+  - delay 5
+  - effect:particles{particle=explosion_large;amount=1;hS=0.0;vS=0.0;speed=0.3} @ModelPart{m=steel_raider;p=left_leg2} 
+  - delay 5
+  - effect:particles{particle=explosion_large;amount=1;hS=0.0;vS=0.0;speed=0.3} @ModelPart{m=steel_raider;p=head}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+SR_Attack:
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - variableEquals{var=caster.stay;value=3} true
+  Skills:
+  - randomskill{skills=SR_Attack_Choice,SR_Attack_Quick}
+
+SR_Attack_Quick:
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  - potion{type=SLOW;duration=20;level=200;p=false}
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_hammer_1;li=3;lo=3;speed=2}
+  - delay 8
+  - damage{a=15} @LivingInCone{a=110.0;r=6;rot=-20.0}
+  - potion{type=SLOW;duration=40;level=2;p=false} @LivingInCone{a=110.0;r=6;rot=-20.0}
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=reverse_portal;amount=15;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+  - delay 12
+  - setVariable{var=caster.as;value=0} @self
+  
+SR_Attack_Cancel:
+  Conditions:
+  - variableEquals{var=caster.leap;value=1} false
+  
+  Skills:
+ 
+  - CancelEvent
+  
+
+  
+  
+SR_Attack_Choice:
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - variableEquals{var=caster.air;value=0} true
+  - variableEquals{var=caster.run;value=0} true
+  Skills:
+ 
+  - randomskill{
+    skills=
+    SR_Attack_Hammer_1,
+    SR_Attack_Hammer_2,
+    SR_Attack_Hammer_3,
+    SR_Attack_Shield,
+    SR_Attack_Combo_1,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_3,
+    SR_Attack_Combo_1,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_3,
+    SR_Attack_Combo_1,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_3,
+    SR_Attack_Combo_1,
+    SR_Attack_Combo_2,
+    SR_Attack_Combo_3
+    }
+
+
+SR_Attack_Hammer_1:
+  Cooldown: 3
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_hammer_1;li=3;lo=3}
+  - delay 16
+  - damage{a=15} @LivingInCone{a=110.0;r=6;rot=-20.0}
+  - potion{type=SLOW;duration=40;level=2;p=false} @LivingInCone{a=110.0;r=6;rot=-20.0}
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=reverse_portal;amount=15;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  
+  - setVariable{var=caster.a;value=0} @self
+  
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+
+  - delay 25
+  
+  - setVariable{var=caster.as;value=0} @self
+  
+  
+SR_Attack_Hammer_2:
+  Cooldown: 3
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_hammer_2;li=3;lo=3}
+  - delay 15
+  - damage{a=10} @LivingInCone{a=180.0;r=7.1;rot=0.0}
+  - potion{type=SLOW;duration=40;level=2;p=false} @LivingInCone{a=180.0;r=7.1;rot=0.0}
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=reverse_portal;amount=15;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  
+  - setVariable{var=caster.a;value=0} @self
+  
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_2;v=7.0}
+ 
+  - delay 25
+  
+  - setVariable{var=caster.as;value=0} @self
+  
+  
+SR_Attack_Hammer_3:
+  Cooldown: 3
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=7}
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_hammer_3;li=3;lo=3}
+  - delay 15
+  
+  - damage{a=6} @LivingInCone{a=180.0;r=7.1;rot=0.0}
+  
+  - velocity{m=add;x=0;y=1.1;z=0} @LivingInCone{a=80.0;r=7.1;rot=0.0}
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  
+  - setVariable{var=caster.a;value=0} @self
+  
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+ 
+  - delay 25
+  
+  - setVariable{var=caster.as;value=0} @self
+  
+  
+  
+SR_Attack_Shield:
+  Cooldown: 6
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=7}
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.air;value=2} true
+  - variableEquals{var=caster.shield;value=1} true
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_shield_1;li=3;lo=3}
+  - delay 15
+  - damage{a=6} @LivingInCone{a=180.0;r=7.1;rot=0.0}
+  
+  - velocity{m=add;x=0;y=0.5;z=0} @LivingInCone{a=260.0;r=7.5;rot=0.0}
+  - delay 1
+  - throw{velocity=10;velocityY=2} @LivingInCone{a=260.0;r=7.5;rot=0.0}
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=body}
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=body}
+  
+  - setVariable{var=caster.a;value=0} @self
+  
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+ 
+  - delay 25
+  
+  - setVariable{var=caster.as;value=0} @self
+  
+  
+SR_Attack_Combo_1:
+  Cooldown: 10
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  - skill{s=SR_Attack_Hammer_1}
+  - setVariable{var=caster.as;value=0} @self
+  - delay 20
+  - skill{s=SR_Attack_Hammer_2}
+  
+  
+SR_Attack_Combo_2:
+  Cooldown: 10
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  - skill{s=SR_Attack_Hammer_1}
+  - setVariable{var=caster.as;value=0} @self
+  - delay 20
+  - skill{s=SR_Attack_Hammer_2}
+  - setVariable{var=caster.as;value=0} @self
+  - delay 20
+  - skill{s=SR_Attack_Hammer_3}
+  
+  
+SR_Attack_Combo_3:
+  Cooldown: 10
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=5.5}
+  Skills:
+  - skill{s=SR_Attack_Shield}
+  - setVariable{var=caster.as;value=0} @self
+  - delay 30
+  - skill{s=SR_Attack}
+  
+  
+  
+SR_State_Dash:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.run;value=0} true
+  - variableEquals{var=caster.air;value=0} true
+  - variableEquals{var=caster.shield;value=1} true
+  - playersinradius{a=>0;r=11} false
+  - targetinlineofsight{} true
+  Skills:
+  
+  - setVariable{var=caster.run;value=1}
+  - setVariable{var=caster.as;value=1}
+  - setspeed{speed=2.4;type=walking}
+  - defaultstate{m=steel_raider;t=walk;s=dash}
+  
+SR_State_Walk:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.run;value=1} true
+  - variableEquals{var=caster.air;value=0} true
+  - playersinradius{a=>0;r=2.5} true
+  - targetinlineofsight{} true
+  Skills:
+  
+  - setVariable{var=caster.run;value=0}
+  - setspeed{speed=1.2;type=walking}
+  - defaultstate{m=steel_raider;t=walk;s=walk_fight}
+  - setVariable{var=caster.as;value=0}
+  - skill{s=SR_Attack_Shield} 
+  
+SR_State_Walk_Force:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.run;value=1} true
+  - variableEquals{var=caster.air;value=0} true
+  - targetinlineofsight{} false
+  Skills:
+  
+  - setVariable{var=caster.run;value=0}
+  - setspeed{speed=1.2;type=walking}
+  - defaultstate{m=steel_raider;t=walk;s=walk_fight}
+  - setVariable{var=caster.as;value=0}
+  
+  
+  
+SR_Attack_Air_Jump:
+  Cooldown: 20
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.air;value=0} true
+  - playersinradius{a=>0;r=10} true
+  - targetinlineofsight{} true
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1}
+  - setVariable{var=caster.air;value=1}
+
+  - state{mid=steel_raider;s=air_attack_jump;li=3;lo=3}
+  - defaultstate{m=steel_raider;t=walk;s=air_attack_idle}
+  - defaultstate{m=steel_raider;t=idle;s=air_attack_idle}
+  
+  - effect:sound{s=lunar_studios:sr.air_jump;v=7.0}
+  
+  - delay 2
+  
+  - effect:sound{s=entity.ender_dragon.flap;v=7.0}
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=body}
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=body}
+  
+  - velocity{m=add;x=0;y=1;z=0}
+  
+  - delay 10 
+  - setVariable{var=caster.air;value=2}
+  
+  - delay 200 
+  - setVariable{var=caster.air;value=0}
+  
+  
+SR_Attack_Air_Land:
+  Conditions:
+  - variableEquals{var=caster.stay;value=3} true
+  - variableEquals{var=caster.air;value=2} true
+  - onblock{m=AIR} false
+  Skills:
+  
+  - defaultstate{m=steel_raider;t=idle;s=idle_fight}
+  - defaultstate{m=steel_raider;t=walk;s=walk_fight}
+  
+  
+  - setVariable{var=caster.air;value=4}
+  
+  - setVariable{var=caster.air;value=1}
+  
+  - potion{type=SLOW;duration=25;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1}
+  - setVariable{var=caster.air;value=1}
+
+  - state{mid=steel_raider;s=air_attack_land;li=3;lo=3;speed=3}
+  
+  - delay 5
+  
+  - velocity{m=add;x=0;y=-10;z=0}
+  
+  - damage{a=15} @PIR{r=12}
+  
+  - velocity{m=add;x=0;y=0.3;z=0} @PIR{r=12}
+  - delay 1
+  - throw{velocity=10;velocityY=2} @PIR{r=12}
+  
+  - summon{t=sr_hammer_rift_1} @Forward{f=1.6;y=-0.5}
+  
+  - effect:sound{s=lunar_studios:sr.air_land;v=7.0}
+  - effect:sound{s=entity.lightning_bolt.impact;v=7.0}
+  
+  - effect:particles{particle=explosion_large;amount=8;hS=2.1;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=explosion;amount=20;hS=3;vS=0.2;speed=0.3} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=campfire_cosy_smoke;amount=20;hS=3;vS=0.2;speed=0.3} @ModelPart{m=steel_raider;p=hammer}
+  
+  - delay 10 
+  - setVariable{var=caster.as;value=0}
+  
+  - delay 23
+  - setVariable{var=caster.air;value=0}
+  
+  
+SR_Attack_Sound:
+  Skills:
+  - randomskill{
+    skills=
+    SR_Attack_Sound_1,
+    SR_Attack_Sound_2,
+    SR_Attack_Sound_3
+    }
+
+
+SR_Attack_Sound_1:
+  Skills:
+  - effect:sound{s=lunar_studios:sr.attack_sound_1;v=7.0}
+  
+SR_Attack_Sound_2:
+  Skills:
+  - effect:sound{s=lunar_studios:sr.attack_sound_2;v=7.0}
+  
+SR_Attack_Sound_3:
+  Skills:
+  - effect:sound{s=lunar_studios:sr.attack_sound_3;v=7.0}
+  
+  
+
+  
+  
+  
+SR_Attack_Hammer_3:
+  Cooldown: 3
+  Conditions:
+  - variableEquals{var=caster.as;value=0} true
+  - playersinradius{a=>0;r=7}
+  Skills:
+  
+  - potion{type=SLOW;duration=40;level=200;p=false}
+  
+  - setVariable{var=caster.as;value=1} @self
+  - state{mid=steel_raider;s=attack_hammer_3;li=3;lo=3}
+  - delay 15
+  
+  - damage{a=12} @LivingInCone{a=180.0;r=7.1;rot=0.0}
+  
+  - velocity{m=add;x=0;y=1.1;z=0} @LivingInCone{a=80.0;r=7.1;rot=0.0}
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @ModelPart{m=steel_raider;p=hammer}
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6} @ModelPart{m=steel_raider;p=hammer}
+  
+  - setVariable{var=caster.a;value=0} @self
+  
+  - skill{s=SR_Attack_Sound}
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+ 
+  - delay 25
+  
+  - setVariable{var=caster.as;value=0} @self
+  
+  
+SR_Hammer_Heavy_Attack_CD:
+  Skills:
+  - actionmessage{m="&cAbility on cooldown, remaining time - <target.score.sr_hammer_heavy_attack_cd> seconds."}
+  - effect:sound{s=entity.villager.no;volume=1.0}
+  
+SR_Hammer_Heavy_Attack_CD_Substract:
+  Skills:
+  - modifytargetscore{obj=sr_hammer_heavy_attack_cd;a=SUBTRACT;v=1}
+  
+  
+SR_Hammer_Heavy_Attack:
+  Conditions:
+  - crouching true
+  - score{obj=sr_hammer_heavy_attack_cd;v=>1} cast SR_Hammer_Heavy_Attack_CD
+  - score{obj=sr_hammer_heavy_attack_cd;v=<1} true
+  Skills:
+  
+  - actionmessage{m='&eAbility used!'}
+  
+  - effect:sound{s=lunar_studios:sr.attack_hammer_1;v=7.0}
+
+  - damage{a=9}  @target
+  
+  - velocity{m=add;x=0;y=0.3;z=0} @target
+  - delay 1
+  - throw{velocity=1;velocityY=12} @target
+  
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2} @target
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6} @target
+  
+  - modifytargetscore{obj=sr_hammer_heavy_attack_cd;a=SET;v=20}
+  
+  - delay 400
+  
+  - modifytargetscore{obj=sr_hammer_heavy_attack_cd;a=SET;v=0}
+  - actionmessage{m='&aAbility &7"<#9999ff>Heavy Strike&7" &ais ready!'}
+  - effect:sound{s=entity.player.levelup;volume=1.0}
+  
+  
+  
+  
+  
+  
+SR_Hammer_Air_Smash_CD:
+  Skills:
+  - actionmessage{m="&cAbility on cooldown, remaining time - <target.score.sr_hammer_air_smash_cd> seconds."}
+  - effect:sound{s=entity.villager.no;volume=1.0}
+  
+SR_Hammer_Air_Smash_CD_Substract:
+  Skills:
+  - modifytargetscore{obj=sr_hammer_air_smash_cd;a=SUBTRACT;v=1}
+  
+  
+  
+  
+  
+SR_Hammer_Air_Smash:
+  Conditions:
+  - score{obj=sr_hammer_air_smash_cd;v=>1} cast SR_Hammer_Heavy_Attack_CD
+  - score{obj=sr_hammer_air_smash_cd;v=<1} true
+  Skills:
+  
+  - actionmessage{m='&eAbility used!'}
+  
+  - modifytargetscore{obj=sr_hammer_air_smash_cd;a=SET;v=40}
+  
+  
+  - effect:sound{s=lunar_studios:sr.air_jump;v=7.0}
+  
+  - delay 2
+  
+  - effect:sound{s=entity.ender_dragon.flap;v=7.0}
+  - effect:particles{particle=cloud;amount=5;hS=0.7;vS=0.7;speed=0.2}
+  - effect:particles{particle=reverse_portal;amount=7;hS=0.7;vS=0.7;speed=0.6}
+  
+  - velocity{m=add;x=0;y=1.6;z=0}
+  
+  - delay 20 
+  - modifytargetscore{obj=sr_hammer_air_smash_jumped;a=SET;v=1}
+  
+  - delay 100 
+  - modifytargetscore{obj=sr_hammer_air_smash_jumped;a=SET;v=0}
+  
+  
+  - delay 680
+  
+  - modifytargetscore{obj=sr_hammer_air_smash_cd;a=SET;v=0}
+  - actionmessage{m='&aAbility &7"<#9999ff>Air Smash&7" &ais ready!'}
+  - effect:sound{s=entity.player.levelup;volume=1.0}
+  
+  
+  
+SR_Hammer_Air_Smash_Land:
+  Conditions:
+  - score{obj=sr_hammer_air_smash_jumped;v=1}
+  - onblock{m=AIR} false
+  Skills:
+  
+  - modifytargetscore{obj=sr_hammer_air_smash_jumped;a=SET;v=0}
+  
+  - velocity{m=add;x=0;y=-10;z=0}
+  
+  - damage{a=15} @LivingEntitiesInRadius{r=10}
+  
+  - velocity{m=add;x=0;y=0.3;z=0} @LivingEntitiesInRadius{r=10}
+  - delay 1
+  - throw{velocity=10;velocityY=2} @LivingEntitiesInRadius{r=10}
+  
+  - summon{t=sr_hammer_rift_1}
+  
+  - effect:sound{s=lunar_studios:sr.air_land;v=7.0}
+  - effect:sound{s=entity.lightning_bolt.impact;v=7.0}
+  
+  - effect:particles{particle=explosion_large;amount=8;hS=2.1;vS=0.7;speed=0.2}
+  - effect:particles{particle=explosion;amount=20;hS=3;vS=0.2;speed=0.3}
+  - effect:particles{particle=campfire_cosy_smoke;amount=20;hS=3;vS=0.2;speed=0.3}
+  
+  - delay 10 
+  - setVariable{var=caster.as;value=0}
+  
+  - delay 23
+  - setVariable{var=caster.air;value=0}
+# 2900755588391688365148

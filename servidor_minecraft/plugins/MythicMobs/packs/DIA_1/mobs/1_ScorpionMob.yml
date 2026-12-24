@@ -1,0 +1,92 @@
+em_SandScorpion:
+  Template: em_SandVanillaMobs_Neutral
+  Type: cat
+  Display: Sand Scorpion
+  Health: 12
+  Damage: 10
+  Faction: Desert
+  Options:
+    MovementSpeed: 0.2
+    Silent: true
+    Tameable: false
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - lookatplayers{r=7}
+  - randomstroll
+  - randomlookaround
+  - float
+  AIPathfindingMalus:
+  - WATER -20
+  KillMessages:
+  - '<target.name> was stung by a sand scorpion.'
+  - '<target.name> was killed by sand scorpions.'
+  - 'A sand scorpion killed <target.name>.'
+  Modules:
+    ThreatTable: true
+  Drops:
+  - exp 10-12 1
+  - SPIDER_EYE 1 0.3
+  Skills:
+
+  - model{m=em_scorpion_sand} @self ~onSpawn
+  - model{m=em_scorpion_sand} @self ~onLoad
+  
+  - setvariable{var=caster.eichpee;value="<caster.mhp>";t=integer} @Self ~onSpawn
+  - skill{s=SandScorpion_em_hp_check} @Self ~onEntercombat 
+
+  - skill:SandScorpion_em_EnterCombat @self ~onEnterCombat
+  - skill{s=SandScorpion_em_rally} @MIR{r=8;t=em_SandScorpion;limit=5;sort=NEAREST} ~onDeath ?DamageAmount{damageamount=>0}
+  - skill{s=SandScorpion_em_EnterCombat} @Playersinradius{r=3.8;ignore=samefaction,creative} ~onTimer:24 0.6 ?!incombat ?!day
+
+  - DefaultState{type=WALK;state=walk_combat} @self ~onEnterCombat
+  - setspeed{speed=1.4;type=walking} @self ~onEnterCombat
+  - DefaultState{type=WALK;state=walk} @self ~onDropCombat
+  - DefaultState{type=IDLE;state=idle} @self ~onDropCombat
+  - state{s=aggression_loop;l0=2;remove=true} @self ~onDropCombat
+  - setspeed{speed=0.8;type=walking;delay=1} @self ~onDropCombat
+  - setspeed{speed=0.8;type=walking;delay=1} @self ~onSpawn
+
+
+  - s{soundcategory=HOSTILE;s=entity.silverfish.ambient;p=1.6;repeat=1;repeati=4} @self ~onTimer:80 0.5
+  - s{soundcategory=HOSTILE;s=entity.armadillo.unroll_finish;p=0.8} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.silverfish.hurt;p=1.6} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.silverfish.death;p=1.6} @self ~onDeath
+  - s{soundcategory=HOSTILE;s=block.chorus_flower.death;p=1} @self ~onDeath
+  - e:p{p=CLOUD;hs=0.5;vs=0.3;a=30;delay=40} @Forward{f=-0.5} ~onDeath
+
+  - skill{s=[
+    - skill:SandScorpion_em_Burrow
+    - setVar{type=FLOAT;var=caster.burrow_speed;v=2.5;d=100}
+    ]} @self ~onTimer:15 ?!targetWithIn{d=14} ?targetInLineOfSight ?!stance{s=burrow} 0.25
+
+  - skill{s=SandScorpion_em_outofcombattrigger;sync=false} @Playersinradius{r=24;ignore=samefaction} ~onTimer:10 0.6 ?incombat ?!hasaura{n=rallied}
+
+  - cancelEvent{sync=true} @self ~onAttack
+  - skill:SandScorpion_em_Sting @self ~onAttack ?!stance{s=burrow}
+
+  - skill{s=SandScorpion_em_Burrow_defensive} @self ~onDamaged ?~isPlayer 0.35
+
+  - skill{s=[
+    - s{soundcategory=HOSTILE;s=block.sand.step} 0.4
+    - s{soundcategory=HOSTILE;s=block.sand.break} 0.1
+    - e:p{p=BLOCK_DUST;m=SAND}
+    ]} @self ~onTimer:1 ?stance{s=burrow}
+
+  - skill{s=[
+    - setVarLoc{n=caster.burrow_target;v=@RLNTE{maxr=9;minr=4}} @NearestPlayer{r=12}
+    
+    - followPath{p=@varLocation{var=caster.burrow_target;limit=1};s=<caster.var.burrow_speed|1>;time=9} @self
+    ]} @self ~onTimer:10 ?stance{s=burrow}
+
+  - skill{s=[
+    - skill:SandScorpion_em_Unburrow ?stance{s=burrow}
+    - damage{a=1;pk=true}
+    ]} @self ~onTimer:10 ?inblock{b=WATER}
+
+  - randomskill{s=
+    [ state{s=hurt1} ],
+    [ state{s=hurt2} ],
+    [ state{s=hurt3} ],
+    [ state{s=hurt4} ]
+    } @self ~onDamaged

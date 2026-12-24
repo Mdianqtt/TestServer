@@ -3,8 +3,7 @@
 nm_orca_bite_parse:
   Skills:
   - CancelEvent
-  - skill{s=nm_orca_bite_activate;cd=5}
-  - damage{amount=6} @target ?targetwithin{d=3.5}
+  - skill{s=nm_orca_bite_activate;cd=2}
   
 nm_orca_bite_activate:
   Condition:
@@ -15,5 +14,28 @@ nm_orca_bite_activate:
   - state{state=bite;li=1;lo=2;n=false;speed=2.5} @self
   - delay 16
     # Nuevo: comprobar distancia antes de dañar
-  - damage{amount=14} @target ?targetwithin{d=6}
+  - damage{amount=14} @target ?targetwithin{d=5.5}
   - sound{s=entity.warden.attack_impact;p=0.6;v=1} @self
+
+RayoOrca:
+  Conditions:
+    - offgcd
+  Skills:
+    - gcd{ticks=40} @self
+    - setspeed{speed=0;type=walking} @self
+    - state{state=bite;li=1;lo=2;n=false;speed=0.88} @self
+    - sound{s=entity.warden.agitated;v=1;p=0.6} @self
+    - delay 23
+    - sound{s=entity.warden.sonic_boom;v=1;p=1} @self
+    - projectile{onTick=RayoOrcaTrail;onHit=RayoOrcaImpact;v=24;i=1;hR=0.45;vR=0.65;mr=64;hp=true;hnp=false;sE=true;sB=true;syo=1;sfo=0.8;tyo=0;ac=1} @target
+    - setspeed{speed=1;type=walking} @self
+
+RayoOrcaTrail:
+  Cooldown: 0.1
+  Skills:
+    - effect:particles{p=sonic_boom;a=0.8} @origin
+
+RayoOrcaImpact:
+  Skills:
+    - damage{amount=18}
+    - effect:particles{p=sonic_boom;a=0.9} @origin

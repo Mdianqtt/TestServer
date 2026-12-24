@@ -1,0 +1,17 @@
+giant_zombie_spawn:
+  Action: REPLACE
+  Type: giant_zombie
+  Chance: 0.0333333333
+  Priority: 3
+  Worlds: world1
+  Conditions:
+  - entitytype{t=ZOMBIE} true
+
+skr_berserker_spawn:
+  Action: REPLACE
+  Type: skr_berserker
+  Chance: 0.1
+  Priority: 3
+  Worlds: world1
+  Conditions:
+  - entitytype{t=SKELETON} true

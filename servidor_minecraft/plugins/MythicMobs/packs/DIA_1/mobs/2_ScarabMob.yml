@@ -1,0 +1,184 @@
+GoldenScarab_em:
+  Template: em_SandVanillaMobs_Base
+  Type: Silverfish
+  Display: Golden Scarab
+  Health: 5
+  Faction: Desert
+  Options:
+    Silent: true
+    MovementSpeed: 0.15
+  DamageModifiers:
+  - FALL -1
+  Drops:
+  - exp 10-12 1
+  Skills:
+  - model{m=em_golden_scarab} @self ~onSpawn
+  - model{m=em_golden_scarab} @self ~onLoad
+
+  - skill{s=[
+    - delay 0to20
+    - s{soundcategory=HOSTILE;s=entity.rabbit.ambient;p=1.2;v=2} @self ~onTimer:80 0.5
+    ]}
+
+  - s{soundcategory=HOSTILE;s=entity.rabbit.hurt;p=1.1} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.fox.hurt;p=1.1} @self ~onDamaged
+  - s{soundcategory=HOSTILE;s=entity.rabbit.death;p=1.3} @self ~onDeath
+  - e:p{p=CLOUD;hs=0.5;vs=0.3;a=30;delay=40} @self ~onDeath
+
+  - skill{s=[
+    - return ?targets{a=0}
+
+    - state{s=walk_combat} @self
+    - setVar{var=caster.fleeing} @self
+    - aiGoal{g=fleeplayers} @self
+    - setSpeed{s=1.5} @self
+
+    - wait{until=[ playerWithIn{d=8} false ];i=10}
+
+    - delay <random.20to40>
+    - state{s=walk_combat;remove=true} @self
+    - unSetVar{var=caster.fleeing} @self
+    - setSpeed{s=1} @self
+    - aiGoal{g=clear} @self
+    ]} @PIR{r=6;c=[ sneaking false ]} ~onTimer:20 ?!varIsSet{var=caster.fleeing}
+
+  - skill{s=[
+    - e:p{p=BLOCK_DUST;m=SAND;hs=0.3;vs=0.3} @self
+    - state{s=fly;li=3;lo=3}
+    - delay 3
+    - setVar{var=caster.flying}
+
+    - s{soundcategory=HOSTILE;s=entity.breeze.idle_air;p=0.8;v=0.35}
+    - potion{t=SLOW_FALLING;l=50;d=20;p=false}
+
+    - skill{s=[
+      - propel{v=0.35} @Forward{f=2;y=1}
+      ];repeat=5;repeati=1}
+    - delay 6
+    - skill{s=[
+      - propel{v=0.35} @Forward{f=2;y=0.15}
+      ];repeat=10;repeati=2}
+
+
+    - wait{until=[ onGround ]}
+    - unSetVar{var=caster.flying}
+    - state{s=fly;remove=true}
+    ]} @self ~onTimer:20 0.3 ?varIsSet{var=caster.fleeing}
+
+  - skill{s=[
+    - e:p{p=BLOCK_DUST;m=SAND;hs=0.3;vs=0.3} @self
+    - state{s=fly;li=3;lo=3}
+    - delay 3
+    - setVar{var=caster.flying}
+
+    - s{soundcategory=HOSTILE;s=entity.breeze.idle_air;p=0.8;v=0.35}
+    - potion{t=SLOW_FALLING;l=50;d=20;p=false}
+
+    - skill{s=[
+      - propel{v=0.35} @Forward{f=2;y=1}
+      ];repeat=5;repeati=1}
+    - delay 6
+    - skill{s=[
+      - propel{v=0.35} @Forward{f=2;y=0.15}
+      ];repeat=10;repeati=2}
+
+
+    - wait{until=[ onGround ]}
+    - unSetVar{var=caster.flying}
+    - state{s=fly;remove=true}
+    ]} @self ~onTimer:5 ?inblock{types=WATER}
+  - skill{s=[
+    - e:p{p=SMALL_GUST;hs=0.1;vs=0.1;y=0.15;a=1} 0.4
+    - e:p{p=WHITE_ASH;hs=0.1;vs=0.1;y=0.15;a=1} 0.4
+    ]} @self ~onTimer:1 ?varIsSet{var=caster.flying}
+
+  - skill{s=[
+    - setVarLoc{n=caster.randomStroll;v=@RLNTL{maxr=16}} @SpawnLocation
+    - followPath{p=@varLocation{var=caster.randomStroll;limit=1};s=0.6;time=19} @self
+    ]} @self ~onTimer:40 ?!varIsSet{var=caster.fleeing} ?!hasAura{n=#pathing} 0.5
+
+  - skill{s=[
+    - e:p{p=VILLAGER_HAPPY;hs=0.1;vs=0.1;y=0.2;a=15}
+    - sudo{s=[ consumeHeldItem ]} @trigger
+    - removeAura{n=#pathing}
+    - delay 1
+    - followPath{p=@SpawnLocation;timeout=100;then=[
+      - s{soundcategory=HOSTILE;s=entity.fox.sniff;p=1.3}
+      - jump{v=0.4}
+      - e:p{p=VILLAGER_HAPPY;hs=1.5;vs=0.1;y=0.2;a=30}
+      ]}
+    ];cd=5} @self ~onInteract ?~holding{m=GLOW_BERRIES,CACTUS,DEAD_BUSH,BONE_MEAL,SHORT_GRASS,TALL_GRASS}
+
+  - state{s=death_fly} @self ~onDeath ?varIsSet{var=caster.flying}
+
+  - summon{t=GoldenScarab_emSpawnPointInteraction;delay=20} @SelfLocation ~onSpawn
+  - signal{s=remove} @Children ~onDeath
+
+  - randomskill{s=
+    [ state{s=hurt1} ],
+    [ state{s=hurt2} ],
+    [ state{s=hurt3} ],
+    [ state{s=hurt4} ]
+    } @self ~onDamaged
+
+GoldenScarab_emSpawnPointInteraction:
+  Type: INTERACTION
+  Hidden: true
+  Options:
+    Height: 1
+    Width: 1
+  Skills:
+  - skill{s=[
+    - remove @Children
+    - remove
+    ]} @self ~onTimer:20 ?!isParentAlive
+  - summon{t=GoldenScarab_emSpawnPointDisplay;pitch=<random.-180to180>;yaw=<random.-180to180>} @SelfLocation{y=-0.5} ~onSpawn
+  - setVar{var=caster.brushes_needed;v=10} @self ~onSpawn
+
+  - skill{s=[
+    - addVar{var=caster.brushes_needed;a=-1}
+    - e:p{p=BLOCK_DUST;m=SAND;hs=0.4;a=20}
+    - e:p{p=BLOCK_DUST;m=DIRT;hs=0.25;a=1}
+    - e:p{p=BLOCK_DUST;m=GRAVEL;hs=0.25;a=1}
+    - s{soundcategory=HOSTILE;s=block.decorated_pot.hit;p=1.4;v=0.25}
+    - s{soundcategory=HOSTILE;s=item.brush.brushing.sand}
+    - sudo{s=[ tp @SelfLocation{y=0.075} ]} @Children
+
+    - return ?!varEquals{var=caster.brushes_needed;v=0}
+
+    - s{soundcategory=HOSTILE;s=entity.armadillo.brush;p=0.4to0.7}
+    - e:p{p=CRIT;vs=0.25;hs=0.25;y=0.5;a=15}
+    - e:p{p=TOTEM;vs=0.25;hs=0.25;y=0.5;a=15}
+    - e:p{p=DUST_PLUME;vs=0.25;hs=0.25;y=0.5;a=15}
+
+    ]} @self ~onInteract ?~holding{m=BRUSH} ?varRange{var=caster.brushes_needed;v=>0}
+
+  - skill{s=[
+    - e:p{p=BLOCK_CRACK;m=DECORATED_POT;a=30;hs=0.25;vs=0.25;y=0.25}
+    - e:p{p=BLOCK_CRACK;m=SAND;a=15;hs=0.25;vs=0.25;y=0.25}
+    - drop{i=GoldenScarab_emPotLoot}
+    - s{soundcategory=HOSTILE;s=block.decorated_pot.shatter}
+    - remove @Children
+    - remove @self
+    ]} @self ~onDamaged ?!varRange{var=caster.brushes_needed;v=>0}
+
+  - skill{s=[
+    - e:p{p=BLOCK_CRACK;m=DECORATED_POT;a=30;hs=0.25;vs=0.25;y=0.25}
+    - e:p{p=BLOCK_CRACK;m=SAND;a=15;hs=0.25;vs=0.25;y=0.25}
+    - drop{i=GoldenScarab_emPotLoot}
+    - s{soundcategory=HOSTILE;s=block.decorated_pot.shatter}
+    - remove @Children
+    - remove @self
+    ]} @self ~onTimer:5 ?onblock{b=AIR}
+
+  - skill{s=[
+    - remove @Children
+    - remove @self
+    ]} @self ~onSignal:remove
+
+GoldenScarab_emSpawnPointDisplay:
+  Hidden: true
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    Item: DECORATED_POT
+    Scale: 0.6,0.6,0.6

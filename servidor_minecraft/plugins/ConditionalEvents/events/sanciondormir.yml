@@ -3,20 +3,20 @@ Events:
     type: player_bed_enter
     conditions:
     - '%result% == OK'
-    - '%world_time_world% >= 11800'
-    - '%world_time_world% <= 23500'
+    - '%world1_time_world1% >= 11800'
+    - '%world1_time_world1% <= 23500'
     actions:
       default:
       - 'cancel_event: true'
       - 'message: &cNo puedes dormir ahora.'
-    enabled: true
+    enabled: false
   
   dormir_decision:
     type: repetitive_server
     repetitive_time: 200
     conditions:
-    - '%world_time_world% >= 11800'
-    - '%world_time_world% <= 12000'
+    - '%world1_time_world1% >= 11800'
+    - '%world1_time_world1% <= 12000'
     - '%random_1_100% <= 50'
     actions:
       default:
@@ -26,10 +26,10 @@ Events:
   
   dormir_fin:
     type: repetitive_server
-    enabled: true
+    enabled: false
     repetitive_time: 100
     conditions:
-    - '%world_time_world% >= 23500'
+    - '%world1_time_world1% >= 23500'
     actions:
       default:
       - 'to_all: message: &a☀&8[&b&lZONA CERO&8] &aHan pasado la noche.'

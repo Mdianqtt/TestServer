@@ -15,7 +15,7 @@ nm_orca:
   Options:
     FollowRange: 64
     Collidable: false
-    MovementSpeed: 0.7
+    MovementSpeed: 0.6
     PreventOtherDrops: true
     Silent: true
     PreventRenaming: false
@@ -35,7 +35,8 @@ nm_orca:
   - sound{s=entity.warden.death;p=0.5;v=1} @self ~onDeath
 
   ### Habilidades de ataque
-  - randomskill{s=nm_orca_bite_parse;sync=true;cd=1.5} ~onAttack
+  - randomskill{s=nm_orca_bite_parse;sync=true;cd=1.0} ~onAttack
+  - randomskill{s=RayoOrca;sync=true;cd=6.0} @target ~onTimer:20 0.2
 
   Drops:
   - nm_orca_drops

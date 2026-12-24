@@ -1,0 +1,31 @@
+
+#########################################################
+## Developed by Little Room, patreon.com/littleroomdev ##
+#########################################################
+
+giant_zombie:
+  Type: ZOMBIE
+  Health: 100
+  Options:
+    KnockbackResistance: 1
+  AITargetSelectors: 
+  - players
+  Display: 'Giant Zombie'
+  Skills:
+  - model{mid=giantzombie;n=false} @self ~onSpawn
+  - model{mid=giantzombie;n=false} @self ~onLoad
+  - skill{s=giantzombieATTACKsync;sync=true} @self ~onAttack
+  - skill{s=giantzombieDEATH} @self ~onDeath
+  - skill{s=giantzombieSUMMON} @target{conditions=[ - entitytype{t=PLAYER} true ]} ~onTimer:1000 0.33
+
+giantzombieMINION:
+  Type: ZOMBIE
+  Health: 20
+  AITargetSelectors:
+  - players
+  AIGoalSelectors:
+  - meleeattack
+  Options:
+    MovementSpeed: 0.46
+    PreventOtherDrops: true
+    AlwaysShowName: false

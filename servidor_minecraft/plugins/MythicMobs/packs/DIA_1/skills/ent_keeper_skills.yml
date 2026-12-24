@@ -1,0 +1,130 @@
+CancelEvent:
+  Conditions:
+  - incombat true
+  Skills:
+  - CancelEvent @self
+
+ent_keeper_combo_melee:
+  Cooldown: 3
+  Conditions:
+  - incombat true
+  - targetwithin{d=5} true
+  - hasaura{n=ent_keeper_ent_stomp} false
+  - hasaura{n=ent_keeper_attack_spikes} false
+  - hasaura{n=ent_keeper_spikes} false 
+  Skills:
+  - delay 1
+  - CancelEvent @self
+  - setspeed{speed=0;type=WALKING} @self
+  - aura{auraName=combo_melee;duration=40} @self
+  - state{model=ent_keeper;state=combo_melee} @self
+  - delay 5
+  - lockmodel @self
+  - delay 5
+  - bodyclamp{mh=0;mb=0} @self
+  - particles{particle=trial_spawner_detection;a=15;hs=0.3;vs=0.3;y=0.3;s=0.1125;fo=true;origin=@ModelPart{mid=ent_keeper;pid=torso} } @self
+  - aura{auraName=combo_melee_damage_l;duration=5;oT=combo_melee_damage_l} @self
+  - delay 10
+  - aura{auraName=combo_melee_damage_r;duration=5;oT=combo_melee_damage_r} @self
+  - sound{s=entity.ravager.attack;v=4;p=1} @self
+  - sound{s=entity.iron_golem.damage;v=3;p=1} @self
+  - sound{s=entity.elder_guardian.hurt;v=2;p=1} @self
+  - delay 5
+  - sound{s=entity.ravager.attack;v=4;p=1} @self
+  - sound{s=entity.elder_guardian.hurt;v=2;p=1} @self
+  - delay 40
+  - lockmodel{l=false} @self
+  - setspeed{speed=1;type=WALKING} @self
+
+
+combo_melee_damage_r:
+  Skills:
+  - totem{md=2;oH=[ - damage{a=12} ];hnp=true;hp=true;hR=3;vR=3;i=1;drawhitbox=false} @ModelPart{mid=ent_keeper;pid=right_arm}
+
+combo_melee_damage_l:
+  Skills:
+  - totem{md=2;oH=[ - damage{a=12} ];hnp=true;hp=true;hR=3;vR=3;i=1;drawhitbox=false} @ModelPart{mid=ent_keeper;pid=left_arm}
+
+
+ent_keeper_attack_spikes:
+  Cooldown: 6
+  Conditions:
+  - incombat true
+  - targetwithin{d=5} true
+  - hasaura{n=ent_keeper_combo_melee} false
+  - hasaura{n=ent_keeper_ent_stomp} false
+  - hasaura{n=ent_keeper_spikes} false
+  Skills:
+  - delay 1
+  - CancelEvent @self
+  - setspeed{speed=0;type=WALKING} @self
+  - aura{auraName=attack_spikes;duration=110} @self
+  - state{model=ent_keeper;state=attack_spikes} @self
+  - lockmodel @self
+  - bodyclamp{mh=0;mb=0} @self
+  - sound{s=entity.ravager.roar;v=3;p=1} @self
+  - delay 35
+  - aura{auraName=attack_spikes_damage;duration=10;oT=attack_spikes_damage} @self
+  - sound{s=entity.iron_golem.damage;v=3;p=1} @self
+  - particles{particle=trial_spawner_detection;a=15;hs=0.3;vs=0.3;y=0.3;s=0.1125;fo=true;origin=@ModelPart{mid=ent_keeper;pid=spike1} } @self
+  - delay 85
+  - lockmodel{l=false} @self
+  - setspeed{speed=1;type=WALKING} @self
+
+
+attack_spikes_damage:
+  Skills:
+  - totem{md=2;oH=[ - damage{a=15} ];hnp=true;hp=true;hR=3;vR=3;i=1;drawhitbox=false} @ModelPart{mid=ent_keeper;pid=spike1}
+  - totem{md=2;oH=[ - damage{a=15} ];hnp=true;hp=true;hR=3;vR=3;i=1;drawhitbox=false} @ModelPart{mid=ent_keeper;pid=spike2}
+  - totem{md=2;oH=[ - damage{a=15} ];hnp=true;hp=true;hR=3;vR=3;i=1;drawhitbox=false} @ModelPart{mid=ent_keeper;pid=spike3}
+
+ent_keeper_spikes:
+  Cooldown: 7
+  Conditions:
+  - incombat true
+  - targetnotwithin{d=4} true
+  - targetwithin{d=10} true
+  - hasaura{n=ent_keeper_combo_melee} false
+  - hasaura{n=ent_keeper_attack_spikes} false
+  - hasaura{n=ent_keeper_ent_stomp} false
+
+  Skills:
+  - CancelEvent @self
+  - setspeed{speed=0;type=WALKING} @self
+  - aura{auraName=spikes;duration=50} @self
+  - state{model=ent_keeper;state=spike_summon} @self
+  - sound{s=entity.ravager.stunned;v=4;p=1} @self
+  - lockmodel @self
+  - delay 30
+  - summon{type=ent_keeper_spikes;amount=1} @PLIR{r=12}
+  - delay 45
+  - lockmodel{l=false} @self
+  - setspeed{speed=1;type=WALKING} @self
+
+
+ent_keeper_ent_stomp:
+  Cooldown: 12
+  Conditions:
+  - incombat true
+  - targetwithin{d=20} true
+  - hasaura{n=ent_keeper_combo_melee} false
+  - hasaura{n=ent_keeper_attack_spikes} false
+  - hasaura{n=ent_keeper_spikes} false
+  Skills:
+  - delay 1
+  - CancelEvent @self
+  - setspeed{speed=0;type=WALKING} @self
+  - aura{auraName=ent_stomp;duration=115} @self
+  - state{model=ent_keeper;state=ent_stomp} @self
+  - bodyclamp{mh=0;mb=0} @self
+  - lockmodel @self
+  - delay 30
+  - sound{s=entity.iron_golem.damage;v=4;p=1} @self
+  - projectile{bulletType=MOB;mob=ent_stomp;sE=false;v=9;mr=24;i=1;hR=0.45;vR=0.5;hO=0;sfo=0;syo=1;tyo=1;hp=true;oH=[ - damage{a=15};
+                                                                                                                          - throw{v=4;vy=3} ]} @Ring{radius=4;points=8}
+  - delay 15
+  - projectile{bulletType=MOB;mob=ent_stomp;sE=false;v=9;mr=24;i=1;hR=0.45;vR=0.5;hO=0;sfo=0;syo=1;tyo=1;hp=true;oH=[ - damage{a=15};
+                                                                                                                          - throw{v=4;vy=3} ]} @Ring{radius=4;points=8;ry=22.5}
+  - delay 30
+  - lockmodel{l=false} @self
+  - setspeed{speed=1;type=WALKING} @self

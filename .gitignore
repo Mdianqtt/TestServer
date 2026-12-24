@@ -7,7 +7,6 @@ composer.*
 /thanos
 /vendor
 /bkdir
-java/
 *.exe
 *.msi
 *.pyc
@@ -17,3 +16,4 @@ msx.pyservidor_minecraft/world/
 servidor_minecraft/logs/
 *.log
 *.rar
+java_win/

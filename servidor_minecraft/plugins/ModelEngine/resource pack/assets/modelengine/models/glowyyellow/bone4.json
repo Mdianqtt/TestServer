@@ -1,0 +1,1 @@
+{"textures":{"0":"textures/entity/allay/allay"},"elements":[{"from":[6.0,19.75,9.05],"to":[10.0,23.75,9.05],"faces":{"south":{"uv":[2.0,6.5,4.0,8.5],"tintindex":0,"rotation":0,"texture":"#0"},"north":{"uv":[0.0,6.5,2.0,8.5],"tintindex":0,"rotation":0,"texture":"#0"}}}],"display":{"gui":{"rotation":[30,225,0]}}}

@@ -1,0 +1,37 @@
+ent_keeper_spikes:
+  Type: HUSK
+  Display: 'Ent Spikes'
+  Faction: ent
+  Health: 20
+  Damage: 0
+  DamageModifiers:
+  - SUFFOCATION 0
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - movetowardstarget
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  - OtherFaction
+  Options:
+    NoDamageTicks: 10
+    MovementSpeed: 0
+    FollowRange: 20
+    KnockbackResistance: 1
+    Silent: true
+    Despawn: false
+    Invincible: true
+    PreventSunburn: true
+    PreventBlockInfection: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventJockeyMounts: true
+    MaxCombatDistance: 20
+    Collidable: false
+  Skills: 
+  - skill{s=CancelEvent} @self ~onAttack
+  - model{mid=ent_spike;n=false;step=1;usm=true} @self ~onSpawn
+  - model{mid=ent_spike;n=false;step=1;usm=true} @self ~onLoad
+  - skill{s=ent_keeper_spikes_summoned} @self ~onSpawn

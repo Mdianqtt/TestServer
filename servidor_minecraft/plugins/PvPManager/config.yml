@@ -32,6 +32,12 @@ Combat Tag:
   EnderPearl Renews Tag: true
   # If enabled, will retag the player when they use a wind charge
   WindCharge Renews Tag: true
+  # Automatically close the player inventory and chat when they get tagged
+  Close Inventory On Tag: true
+  
+  # Allows for a fair fight between only two combat tagged players, without third party interference
+  # Useful for FFA or mass PvP scenarios
+  Duel Mode: false
   
   Display:
     # Adds a prefix or suffix while the player is in combat
@@ -44,9 +50,10 @@ Combat Tag:
     Action Bar:
       Enabled: false
       # You can use any PlaceholderAPI placeholders here
-      Message: '&8[&c&lCOMBAT&8] &7<time>s &8• &a<barsLeft>&#AA5555<barsPassed> &8• &7%pvpmanager_current_enemy% &8(&c%pvpmanager_current_enemy_health%❤&8)'
+      Message: '&8[&c&lCOMBAT&8] &7<time>s &8• &a<barsLeft>&#AA5555<barsPassed> &8• &7%pvpmanager_current_enemy%
+        &8(&c%pvpmanager_current_enemy_health%❤&8)'
       # Symbol to use for the progress bar and how many times to repeat it. Other symbols ▊,▮,▯,|
-      Symbol: '▊'
+      Symbol: ▊
       Total Bars: 20
     Boss Bar:
       Enabled: false
@@ -75,8 +82,9 @@ Combat Tag:
       # Prevents players from using firework rockets while gliding in combat
       Block Fireworks: false
       # Maximum firework power level allowed while in combat (-1 = no limit, 1-3 = max power)
-      # This setting is ignored if Block Fireworks is true
       Firework Power Limit: -1
+      # Cooldown in seconds between firework uses while gliding in combat (-1 = disabled)
+      Firework Cooldown: 2
     Interact:
       Enabled: false
       # List of materials to block interaction, adding DOOR means all materials that end with DOOR like IRON_DOOR and so on
@@ -104,7 +112,7 @@ Combat Tag:
 ##################################
 Combat Log Punishments:
   # Money lost on combat log, you can use less or equal to 1 for percentages like 0.05 for 5%, 1 for 100% (0 to disable)
-  Money Penalty: 500
+  Money Penalty: 0.0
   # Should the player be killed and, if so, what will the player drop
   Kill on Logout:
     Enabled: true
@@ -140,7 +148,7 @@ PvP Toggle:
     Enabled: false
     Prefix On: '&4PvP On ⚔ '
     Prefix Off: '&2PvP Off ⚔ '
-  # This setting runs every hour and applies a money fee to every player with PvP disabled, it's a very simplified system 
+  # This setting runs every hour and applies a money fee to every player with PvP disabled, it's a very simplified system
   # so it doesn't track how long PvP has been off for that player. Leave as 0 to disable
   PvP Disabled Money Fee: 0
   # Command list to execute on PvP toggle, use '{player}' for player name
@@ -208,6 +216,8 @@ Newbie Protection:
 # If the item is not edible the cooldown will only be activated for right clicks
 # Combat section sets cooldowns only while in combat, global means cooldowns will always apply
 # You can disable the Minecraft builtin cooldown for an item by setting it to 0, like for enderpearls, or -1 for default cooldown
+# You can also specify an item data value using `NAME-DATA`, e.g. `WOOL-14` for red wool or `POTION-16421` for a legacy potion.
+# On older server versions `ENCHANTED_GOLDEN_APPLE` will be automatically mapped to `GOLDEN_APPLE-1`.
 Item Cooldowns:
   Combat:
     ENDER_PEARL: 5
@@ -224,7 +234,7 @@ Item Cooldowns:
 # Section with settings triggered when a player kills another player
 Player Kills:
   # Money won as reward, use less or equal to 1 for percentage like 0.05 for 5%, 1 for 100% (0 to disable)
-  Money Reward: 300
+  Money Reward: 0.0
   # Money lost on PvP death, use less or equal to 1 for percentage like 0.1 for 10%, 1 for 100% (0 to disable)
   Money Penalty: 0.0
   # Should the amount won from money reward be stolen from the dead player
@@ -243,7 +253,7 @@ Player Kills:
   # WorldGuard regions where rewards, penalties and commands will not be executed
   WorldGuard Exclusions:
     - 'exampleregion'
-    
+  
   # Prevent player abuse by killing the same player several times to rise in rank or even just grief
   # Example - If a player X kills player Y more than 5 times under the time limit, it executes the commands defined (kick, jail, etc)
   Anti Kill Abuse:
@@ -310,8 +320,8 @@ Database:
 # PlaceholderAPI boolean formatting
 Placeholders:
   Boolean Format:
-    True: '#6fc93e✓'
-    False: '#c9453e✗'
+    'true': '#6fc93e✓'
+    'false': '#c9453e✗'
 
 # Should PvPManager be allowed to check for updates and tell you about them
 # Auto Update - After checking should the update be downloaded automatically for you?
@@ -321,29 +331,29 @@ Update Check:
 
 Metrics:
   Opt-out: false
-  
+
 # Potions considered harmful, players will be tagged by them and protected from them
 # See list here https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html
 Harmful Potions:
-  - SLOW
-  - SLOWNESS # SLOW 1.20.5+
-  - SLOW_DIGGING
-  - MINING_FATIGUE # SLOW_DIGGING 1.20.5+
-  - CONFUSION
-  - NAUSEA # CONFUSION 1.20.5+
-  - BLINDNESS
-  - HUNGER
-  - WEAKNESS
-  - POISON
-  - WITHER
-  - GLOWING
-  - LEVITATION
-  - UNLUCK
-  - BAD_OMEN
-  - INFESTED
+  - 'SLOW'
+  - 'SLOWNESS'
+  - 'SLOW_DIGGING'
+  - 'MINING_FATIGUE'
+  - 'CONFUSION'
+  - 'NAUSEA'
+  - 'BLINDNESS'
+  - 'HUNGER'
+  - 'WEAKNESS'
+  - 'POISON'
+  - 'WITHER'
+  - 'GLOWING'
+  - 'LEVITATION'
+  - 'UNLUCK'
+  - 'BAD_OMEN'
+  - 'INFESTED'
 
 Debug Mode: false
 
 # Informs PvPManager if the config is updated, do not touch it unless you want to reset the config
-Config Version: 205
+Config Version: 207
 Database Version: 1
