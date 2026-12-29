@@ -2,7 +2,7 @@ info:
   namespace: xmas_costume
 armors_rendering:
   nutcracker_costume:
-    color: '#ffffff'
+    color: '#fffffd'
     layer_1: armor/nutcracker_costume/layer_1
     layer_2: armor/nutcracker_costume/layer_2
     use_color: false

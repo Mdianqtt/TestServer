@@ -120,5 +120,6 @@ SandGolem_em:
 
   - e:p{p=BLOCK_DUST;m=SAND;hs=1;vs=2.25;y=0.25;a=60;repeat=25;repeati=1} @self ~onDeath
   - state{s=death} @self ~onDeath
+  - skill{s=SandGolem_title} @self ~ondeath
 
 # 62580MRN

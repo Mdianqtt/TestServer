@@ -1,0 +1,17 @@
+on damage of player:
+    # 1. Solo aplica a ataques físicos y explosiones (fiel al vanilla)
+    if damage cause is attack or projectile or entity explosion or block explosion:
+        
+        # --- SET 1: SPECTRE ARMOR (100% inmune a trucos de yunque) ---
+        # Cambia 10004, 10005 y 10006 por los números de tu items_ids_cache.yml
+        if custom model data of helmet of victim is 20000:
+            set damage to damage * 0.974
+        if custom model data of chestplate of victim is 20001:
+            set damage to damage * 0.974
+        if custom model data of leggings of victim is 20002:
+            set damage to damage * 0.974
+        if custom model data of boots of victim is 20003:
+            set damage to damage * 0.974
+
+    # 2. TESTER INSTANTÁNEO (Mide el daño final exacto sin esperar 1 tick)
+    send "&e[Test] &7Daño final: &c%final damage% HP &7(Base: &f%damage% HP&7)" to victim

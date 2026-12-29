@@ -146,6 +146,31 @@ PAPER:
   1bit_elite_pillager:elite_pillager_head: 15888318
   1bit_elite_pillager:elite_pillager_treasure_bag: 15888319
   pixelmine:golden_rose: 15180
+  armors_me:blue_helmet: 10016
+  armors_me:blue_chestplate: 10017
+  armors_me:blue_leggings: 10018
+  armors_me:blue_boots: 10019
+  armors_me:green_helmet: 10020
+  armors_me:green_chestplate: 10021
+  armors_me:green_leggings: 10022
+  armors_me:green_boots: 10023
+  armors_me:purple_helmet: 10024
+  armors_me:purple_chestplate: 10025
+  armors_me:purple_leggings: 10026
+  armors_me:purple_boots: 10027
+  armors_me:orange_helmet: 10028
+  armors_me:orange_chestplate: 10029
+  armors_me:orange_leggings: 10030
+  armors_me:orange_boots: 10031
+  armors_me:red_helmet: 10032
+  armors_me:red_chestplate: 10033
+  armors_me:red_leggings: 10034
+  armors_me:red_boots: 10035
+  pixelmine:fragmentodeacero: 15181
+  armors_me:spectre_chestplate: 20001
+  armors_me:spectre_leggings: 20002
+  armors_me:spectre_boots: 20003
+  armors_me:spectre_helmet: 20000
 PLAYER_HEAD:
   victoralonso:button_comingsoon: 10555
 COOKED_PORKCHOP:
@@ -227,6 +252,7 @@ LEATHER_CHESTPLATE:
   armors_me:purple_chestplate: 10012
   armors_me:orange_chestplate: 10013
   armors_me:red_chestplate: 10014
+  armors_me:spectre_chestplate: 20001
 LEATHER_LEGGINGS:
   xmas_costume:snowman_leggings: 10000
   xmas_costume:reindeer_leggings: 10001
@@ -237,6 +263,7 @@ LEATHER_LEGGINGS:
   armors_me:purple_leggings: 10012
   armors_me:orange_leggings: 10013
   armors_me:red_leggings: 10014
+  armors_me:spectre_leggings: 20002
 LEATHER_BOOTS:
   xmas_costume:snowman_boots: 10000
   xmas_costume:reindeer_boots: 10001
@@ -247,6 +274,7 @@ LEATHER_BOOTS:
   armors_me:purple_boots: 10012
   armors_me:orange_boots: 10013
   armors_me:red_boots: 10014
+  armors_me:spectre_boots: 20003
 IRON_HOE:
   nikolai:nikolai_sceptre: 10000
 NETHERITE_AXE:
@@ -287,11 +315,11 @@ NETHERITE_SWORD:
 BOW:
   weapons_me:frozengear_bow: 10000
   weapons_me:warden_bow: 10009
-  armors_me:blue_bow: 10010
-  armors_me:green_bow: 10011
-  armors_me:purple_bow: 10012
-  armors_me:orange_bow: 10013
-  armors_me:red_bow: 10014
+  weapons_me:blue_bow: 10001
+  weapons_me:green_bow: 10002
+  weapons_me:purple_bow: 10003
+  weapons_me:orange_bow: 10004
+  weapons_me:red_bow: 10005
 FEATHER: {}
 IRON_SWORD:
   weapons_me:iron_spear: 10000
@@ -321,13 +349,9 @@ LEATHER_HELMET:
   armors_me:purple_helmet: 10007
   armors_me:orange_helmet: 10008
   armors_me:red_helmet: 10009
+  armors_me:spectre_helmet: 20000
 DIAMOND_SHOVEL: {}
 WOODEN_SWORD:
-  armors_me:blue_sword: 10004
-  armors_me:green_sword: 10005
-  armors_me:purple_sword: 10006
-  armors_me:orange_sword: 10007
-  armors_me:red_sword: 10008
   weapons_me:iron_spear: 10009
   weapons_me:cobblestone_spear: 10010
   weapons_me:gold_spear: 10011
@@ -338,6 +362,11 @@ WOODEN_SWORD:
   weapons_me:cobblestone_blind_spear: 10016
   weapons_me:gold_blind_spear: 10017
   weapons_me:netherite_blind_spear: 10018
+  weapons_me:blue_sword: 10019
+  weapons_me:green_sword: 10020
+  weapons_me:purple_sword: 10021
+  weapons_me:orange_sword: 10022
+  weapons_me:red_sword: 10023
 IRON_PICKAXE: {}
 FISHING_ROD: {}
 WRITABLE_BOOK: {}
@@ -365,29 +394,24 @@ BRICK:
   rms_the_end:icon_end_seeker: 12027
   rms_the_end:icon_void_beholder: 12033
 WOODEN_PICKAXE:
-  armors_me:blue_pickaxe: 10000
-  armors_me:green_pickaxe: 10001
-  armors_me:purple_pickaxe: 10002
-  armors_me:orange_pickaxe: 10003
-  armors_me:red_pickaxe: 10004
+  weapons_me:blue_pickaxe: 10005
+  weapons_me:green_pickaxe: 10006
+  weapons_me:purple_pickaxe: 10007
+  weapons_me:orange_pickaxe: 10008
+  weapons_me:red_pickaxe: 10009
 WOODEN_SHOVEL:
-  armors_me:blue_shovel: 10000
-  armors_me:green_shovel: 10001
-  armors_me:purple_shovel: 10002
-  armors_me:orange_shovel: 10003
-  armors_me:red_shovel: 10004
+  weapons_me:blue_shovel: 10005
+  weapons_me:green_shovel: 10006
+  weapons_me:purple_shovel: 10007
+  weapons_me:orange_shovel: 10008
+  weapons_me:red_shovel: 10009
 WOODEN_HOE:
-  armors_me:blue_hoe: 10000
-  armors_me:green_hoe: 10001
-  armors_me:purple_hoe: 10002
-  armors_me:orange_hoe: 10003
-  armors_me:red_hoe: 10004
+  weapons_me:blue_hoe: 10005
+  weapons_me:green_hoe: 10006
+  weapons_me:purple_hoe: 10007
+  weapons_me:orange_hoe: 10008
+  weapons_me:red_hoe: 10009
 WOODEN_AXE:
-  armors_me:blue_axe: 10000
-  armors_me:green_axe: 10001
-  armors_me:purple_axe: 10002
-  armors_me:orange_axe: 10003
-  armors_me:red_axe: 10004
   weapons_me:iron_spear: 10005
   weapons_me:cobblestone_spear: 10006
   weapons_me:gold_spear: 10007
@@ -398,6 +422,11 @@ WOODEN_AXE:
   weapons_me:cobblestone_blind_spear: 10012
   weapons_me:gold_blind_spear: 10013
   weapons_me:netherite_blind_spear: 10014
+  weapons_me:blue_axe: 10015
+  weapons_me:green_axe: 10016
+  weapons_me:purple_axe: 10017
+  weapons_me:orange_axe: 10018
+  weapons_me:red_axe: 10019
 STONE_AXE:
   weapons_me:iron_spear: 10000
   weapons_me:cobblestone_spear: 10001
@@ -417,3 +446,7 @@ ENCHANTED_GOLDEN_APPLE:
   items_me:glowy_enchanted_apple: 1
 GOLDEN_APPLE:
   items_me:glowy_golden_apple: 1
+CARVED_PUMPKIN:
+  armors_me:spectre_helmet: 20000
+DIAMOND_HELMET:
+  armors_me:spectre_helmet: 20000

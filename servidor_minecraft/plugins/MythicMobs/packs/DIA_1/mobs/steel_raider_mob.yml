@@ -73,7 +73,7 @@ Steel_Raider:
   - skill{s=SR_Attack_Air_Land} @Self ~onTimer:2
   
   - skill{s=SR_Death} @Self ~onDeath
-  
+  - skill{s=Steel_Raider_title} @self ~ondeath
   
 sr_hammer_rift_1:
   Type: ARMOR_STAND

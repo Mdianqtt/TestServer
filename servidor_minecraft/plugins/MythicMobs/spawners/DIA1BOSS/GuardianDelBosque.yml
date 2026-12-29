@@ -3,7 +3,7 @@ GuardianDelBosque:
   World: world1
   X: -118
   Y: 64
-  Z: 1201
+  Z: -1201
   Radius: 0
   UseTimer: true
   MaxMobs: 1
@@ -13,7 +13,7 @@ GuardianDelBosque:
   Warmup: 1800
   CheckForPlayers: true
   ActivationRange: 40
-  LeashRange: 20
-  HealOnLeash: true
+  LeashRange: 25
+  HealOnLeash: false
   ResetThreatOnLeash: true
   Breakable: false

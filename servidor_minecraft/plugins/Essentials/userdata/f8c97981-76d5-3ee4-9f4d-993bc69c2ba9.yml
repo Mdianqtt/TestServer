@@ -3,7 +3,7 @@ teleportauto: false
 godmode: false
 muted: false
 jailed: false
-ip-address: 127.36.244.194
+ip-address: 10.193.18.249
 afk: false
 socialspy: false
 npc: false
@@ -16,23 +16,23 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1798136378756
-  login: 1798135270269
+  logout: 1798431250902
+  login: 1798428186600
 money: '0.0'
 last-account-name: Teio45
 lastlocation:
-  world: e2c664b1-6917-4b3b-b15f-c6a7fdd4ad84
-  world-name: world1
-  x: -1181.8316769712942
-  y: 62.55466168441326
-  z: 360.90722584780104
-  yaw: -131.06727600097656
-  pitch: 1.2762161493301392
-logoutlocation:
   world: bbf52a55-7f80-4b96-a7a5-57a8dd99f1b2
   world-name: Athenia
-  x: 72.33875498875983
-  y: 62.0
-  z: 420.4322591025789
-  yaw: -175.88720703125
-  pitch: 31.436307907104492
+  x: 56.93181702831669
+  y: 66.0
+  z: 415.26716052789686
+  yaw: -23.466094970703125
+  pitch: 22.01487159729004
+logoutlocation:
+  world: e2c664b1-6917-4b3b-b15f-c6a7fdd4ad84
+  world-name: world1
+  x: -809.0097660751792
+  y: 71.0
+  z: 781.2000607861017
+  yaw: -132.81005859375
+  pitch: 45.80339431762695

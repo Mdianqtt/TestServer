@@ -1,0 +1,7 @@
+DefensaSpectreSet:
+  Skills:
+  - modifyDamage{a=0.95;action=MULTIPLY;sync=true;damagetype=ENTITY_ATTACK,ENTITY_SWEEP_ATTACK,PROJECTILE,ENTITY_EXPLOSION,BLOCK_EXPLOSION,LIGHTNING,THORNS} @self ~onDamaged ?stringequals{val1=%player_armor_helmet_name%;val2="§8Spectre Helmet"}
+  - modifyDamage{a=0.95;action=MULTIPLY;sync=true;damagetype=ENTITY_ATTACK,ENTITY_SWEEP_ATTACK,PROJECTILE,ENTITY_EXPLOSION,BLOCK_EXPLOSION,LIGHTNING,THORNS} @self ~onDamaged ?stringequals{val1=%player_armor_chestplate_name%;val2="§8Spectre Chestplate"}
+  - modifyDamage{a=0.95;action=MULTIPLY;sync=true;damagetype=ENTITY_ATTACK,ENTITY_SWEEP_ATTACK,PROJECTILE,ENTITY_EXPLOSION,BLOCK_EXPLOSION,LIGHTNING,THORNS} @self ~onDamaged ?stringequals{val1=%player_armor_leggings_name%;val2="§8Spectre Leggings"}
+  - modifyDamage{a=0.95;action=MULTIPLY;sync=true;damagetype=ENTITY_ATTACK,ENTITY_SWEEP_ATTACK,PROJECTILE,ENTITY_EXPLOSION,BLOCK_EXPLOSION,LIGHTNING,THORNS} @self ~onDamaged ?stringequals{val1=%player_armor_boots_name%;val2="§8Spectre Boots"}
+  - message{m="&eDaño recibido; <skill.var.damage-amount>"} @self ~onDamaged

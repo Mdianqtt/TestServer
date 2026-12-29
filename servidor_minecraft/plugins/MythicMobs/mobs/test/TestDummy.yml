@@ -1,0 +1,5 @@
+DummyTest:
+  Type: ZOMBIE
+  Display: '&eTester de Daño'
+  Health: 100
+  Damage: 10
