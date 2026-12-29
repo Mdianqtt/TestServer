@@ -128,3 +128,18 @@ ent_keeper_ent_stomp:
   - delay 30
   - lockmodel{l=false} @self
   - setspeed{speed=1;type=WALKING} @self
+
+ent_keeper_title:
+    Skills:
+        - command{c="tellraw @a <&lc><&dq>text<&dq>:<&dq>✦ TIER II ✦ <&dq>,<&dq>color<&dq>:<&dq>gold<&dq>,<&dq>bold<&dq>:true,<&dq>extra<&dq>:<&lb><&lc><&dq>text<&dq>:<&dq><trigger.name><&dq>,<&dq>color<&dq>:<&dq>yellow<&dq><&rc>,<&lc><&dq>text<&dq>:<&dq> ha matado a <&dq>,<&dq>color<&dq>:<&dq>white<&dq><&rc>,<&lc><&dq>text<&dq>:<&dq>Guardian del Bosque<&dq>,<&dq>color<&dq>:<&dq>gold<&dq>,<&dq>bold<&dq>:true<&rc><&rb><&rc>"} @self
+        - effect:sound{s=entity.wither.spawn;p=1} @self
+        - delay 38
+        - particles{p=SMOKE;a=20;hs=0.3;vs=0.5;repeat=24;repeatInterval=4;yOffset=0.2} @forward{f=0.5}
+        - particles{p=CRIMSON_SPORE;a=20;s=0.2;hs=0.5;vs=0.2;repeat=24;repeatInterval=4;yOffset=0.2} @forward{f=0.5}
+        - delay 92
+        - particles{p=SMOKE;a=50;s=1;hs=0.3;vs=0.5} @origin
+        - particles{p=end_rod;a=40;hs=1;s=0.3;vs=0.3} @self
+        - particles{p=CRIMSON_SPORE;a=50;s=0.3;hs=0.5;vs=0.2} @origin
+        - particles{p=end_rod;a=80;hs=1;s=0.6;vs=0.3} @self
+        - particles{p=CRIMSON_SPORE;a=100;s=0.6;hs=0.5;vs=0.2} @origin
+        - sendtitle{title="&6&lBOSS DERROTADO";subtitle="TIER II";d=60;fi=60;fo=60} @trigger

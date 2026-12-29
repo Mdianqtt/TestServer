@@ -912,6 +912,15 @@ items:
       textures:
         - "item/golden_rose"
 
+  fragmentodeacero:
+    display_name: "§7Fragmento De Acero"
+    resource:
+      material: PAPER
+      generate: true
+      model_id: 15181
+      textures:
+        - "item/fragmentodeacero"
+
 
 
 # 6739WSW4AX0I646VB

@@ -1,0 +1,213 @@
+info:
+  namespace: weapons_me
+items:
+  blue_sword:
+    display_name: Blue Crystal Sword
+    permission: crystal_set
+    resource:
+      material: WOODEN_SWORD
+      generate: false
+      model_path: item/crystal_set/blue_sword
+  blue_pickaxe:
+    display_name: Blue Crystal Pickaxe
+    permission: crystal_set
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/crystal_set/blue_pickaxe
+  blue_shovel:
+    display_name: Blue Crystal Shovel
+    permission: crystal_set
+    resource:
+      material: WOODEN_SHOVEL
+      generate: false
+      model_path: item/crystal_set/blue_shovel
+  blue_hoe:
+    display_name: Blue Crystal Hoe
+    permission: crystal_set
+    resource:
+      material: WOODEN_HOE
+      generate: false
+      model_path: item/crystal_set/blue_hoe
+  blue_axe:
+    display_name: Blue Crystal Axe
+    permission: crystal_set
+    resource:
+      material: WOODEN_AXE
+      generate: false
+      model_path: item/crystal_set/blue_axe
+  blue_bow:
+    display_name: Blue Crystal Bow
+    permission: crystal_set
+    resource:
+      material: BOW
+      generate: false
+      model_path: item/crystal_set/blue_bow
+  green_sword:
+    display_name: Green Crystal Sword
+    permission: crystal_set
+    resource:
+      material: WOODEN_SWORD
+      generate: false
+      model_path: item/crystal_set/green_sword
+  green_pickaxe:
+    display_name: Green Crystal Pickaxe
+    permission: crystal_set
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/crystal_set/green_pickaxe
+  green_shovel:
+    display_name: Green Crystal Shovel
+    permission: crystal_set
+    resource:
+      material: WOODEN_SHOVEL
+      generate: false
+      model_path: item/crystal_set/green_shovel
+  green_hoe:
+    display_name: Green Crystal Hoe
+    permission: crystal_set
+    resource:
+      material: WOODEN_HOE
+      generate: false
+      model_path: item/crystal_set/green_hoe
+  green_axe:
+    display_name: Green Crystal Axe
+    permission: crystal_set
+    resource:
+      material: WOODEN_AXE
+      generate: false
+      model_path: item/crystal_set/green_axe
+  green_bow:
+    display_name: Green Crystal Bow
+    permission: crystal_set
+    resource:
+      material: BOW
+      generate: false
+      model_path: item/crystal_set/green_bow
+  purple_sword:
+    display_name: Purple Crystal Sword
+    permission: crystal_set
+    resource:
+      material: WOODEN_SWORD
+      generate: false
+      model_path: item/crystal_set/purple_sword
+  purple_pickaxe:
+    display_name: Purple Crystal Pickaxe
+    permission: crystal_set
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/crystal_set/purple_pickaxe
+  purple_shovel:
+    display_name: Purple Crystal Shovel
+    permission: crystal_set
+    resource:
+      material: WOODEN_SHOVEL
+      generate: false
+      model_path: item/crystal_set/purple_shovel
+  purple_hoe:
+    display_name: Purple Crystal Hoe
+    permission: crystal_set
+    resource:
+      material: WOODEN_HOE
+      generate: false
+      model_path: item/crystal_set/purple_hoe
+  purple_axe:
+    display_name: Purple Crystal Axe
+    permission: crystal_set
+    resource:
+      material: WOODEN_AXE
+      generate: false
+      model_path: item/crystal_set/purple_axe
+  purple_bow:
+    display_name: Purple Crystal Bow
+    permission: crystal_set
+    resource:
+      material: BOW
+      generate: false
+      model_path: item/crystal_set/purple_bow
+  orange_sword:
+    display_name: Orange Crystal Sword
+    permission: crystal_set
+    resource:
+      material: WOODEN_SWORD
+      generate: false
+      model_path: item/crystal_set/orange_sword
+  orange_pickaxe:
+    display_name: Orange Crystal Pickaxe
+    permission: crystal_set
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/crystal_set/orange_pickaxe
+  orange_shovel:
+    display_name: Orange Crystal Shovel
+    permission: crystal_set
+    resource:
+      material: WOODEN_SHOVEL
+      generate: false
+      model_path: item/crystal_set/orange_shovel
+  orange_hoe:
+    display_name: Orange Crystal Hoe
+    permission: crystal_set
+    resource:
+      material: WOODEN_HOE
+      generate: false
+      model_path: item/crystal_set/orange_hoe
+  orange_axe:
+    display_name: Orange Crystal Axe
+    permission: crystal_set
+    resource:
+      material: WOODEN_AXE
+      generate: false
+      model_path: item/crystal_set/orange_axe
+  orange_bow:
+    display_name: Orange Crystal Bow
+    permission: crystal_set
+    resource:
+      material: BOW
+      generate: false
+      model_path: item/crystal_set/orange_bow
+  red_sword:
+    display_name: Red Crystal Sword
+    permission: crystal_set
+    resource:
+      material: WOODEN_SWORD
+      generate: false
+      model_path: item/crystal_set/red_sword
+  red_pickaxe:
+    display_name: Red Crystal Pickaxe
+    permission: crystal_set
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/crystal_set/red_pickaxe
+  red_shovel:
+    display_name: Red Crystal Shovel
+    permission: crystal_set
+    resource:
+      material: WOODEN_SHOVEL
+      generate: false
+      model_path: item/crystal_set/red_shovel
+  red_hoe:
+    display_name: Red Crystal Hoe
+    permission: crystal_set
+    resource:
+      material: WOODEN_HOE
+      generate: false
+      model_path: item/crystal_set/red_hoe
+  red_axe:
+    display_name: Red Crystal Axe
+    permission: crystal_set
+    resource:
+      material: WOODEN_AXE
+      generate: false
+      model_path: item/crystal_set/red_axe
+  red_bow:
+    display_name: Red Crystal Bow
+    permission: crystal_set
+    resource:
+      material: BOW
+      generate: false
+      model_path: item/crystal_set/red_bow

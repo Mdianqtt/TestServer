@@ -1,0 +1,48 @@
+esmeralda_forjada_casco:
+  Id: PAPER
+  Model: 20000 # ItemsAdder armors_me:spectre_helmet (PAPER)
+  Display: '§aCasco de Esmeralda Forjada'
+  Options:
+    MaxDurability: 380
+    EquipSlot: HEAD
+  Attributes:
+    Head:
+      Armor: 0
+  Stats:
+  - ARMOR_GENERIC 25 ADDITIVE
+
+esmeralda_forjada_pechera:
+  Id: LEATHER_CHESTPLATE
+  Model: 20001
+  Display: '§aPechera de Esmeralda Forjada'
+  Options:
+    MaxDurability: 550
+  Attributes:
+    Chest:
+      Armor: 0
+  Stats:
+  - ARMOR_GENERIC 66 ADDITIVE
+
+esmeralda_forjada_pantalones:
+  Id: LEATHER_LEGGINGS
+  Model: 20002
+  Display: '§aPantalones de Esmeralda Forjada'
+  Options:
+    MaxDurability: 515
+  Attributes:
+    Legs:
+      Armor: 0
+  Stats:
+  - ARMOR_GENERIC 50 ADDITIVE
+
+esmeralda_forjada_botas:
+  Id: LEATHER_BOOTS
+  Model: 20003
+  Display: '§aBotas de Esmeralda Forjada'
+  Options:
+    MaxDurability: 445
+  Attributes:
+    Feet:
+      Armor: 0
+  Stats:
+  - ARMOR_GENERIC 25 ADDITIVE

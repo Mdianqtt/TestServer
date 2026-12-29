@@ -1,0 +1,85 @@
+info:
+  namespace: armors_me
+armors_rendering:
+  spectre_armor:
+    color: '#d60000'
+    layer_1: item/spectre/layer_1
+    layer_2: item/spectre/layer_2
+    use_color: false
+items:
+  spectre_helmet:
+    display_name: "&8Spectre Helmet"
+    permission: armorsme.spectre
+    resource:
+      generate: false
+      model_path: items/spectre_helmet
+      material: PAPER
+      model_id: 20000
+    durability:
+      max_durability: 1562
+    durability:
+      max_durability: 385
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3.0
+        armorToughness: 2.5
+        knockbackResistance: 0.05
+
+  spectre_chestplate:
+    display_name: "&8Spectre Chestplate"
+    permission: armorsme.spectre
+    resource:
+      generate: true
+      textures:
+        - item/spectre/chestplate
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: spectre_armor
+    durability:
+      max_durability: 560
+    attribute_modifiers:
+      chest:
+        armor: 8.0
+        armorToughness: 2.5
+        knockbackResistance: 0.05
+
+  spectre_leggings:
+    display_name: "&8Spectre Leggings"
+    permission: armorsme.spectre
+    resource:
+      generate: true
+      textures:
+        - item/spectre/leggings
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: spectre_armor
+    durability:
+      max_durability: 525
+    attribute_modifiers:
+      legs:
+        armor: 6.0
+        armorToughness: 2.5
+        knockbackResistance: 0.05
+
+  spectre_boots:
+    display_name: "&8Spectre Boots"
+    permission: armorsme.spectre
+    resource:
+      generate: true
+      textures:
+        - item/spectre/boots
+    specific_properties:
+      armor:
+        slot: FEET
+        custom_armor: spectre_armor
+    durability:
+      max_durability: 455
+    attribute_modifiers:
+      feet:
+        armor: 3.0
+        armorToughness: 2.5
+        knockbackResistance: 0.05

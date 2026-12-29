@@ -13,7 +13,7 @@ CaballeroDeAcero:
   Warmup: 1800
   CheckForPlayers: true
   ActivationRange: 40
-  LeashRange: 27
-  HealOnLeash: true
+  LeashRange: 35
+  HealOnLeash: false
   ResetThreatOnLeash: true
   Breakable: false

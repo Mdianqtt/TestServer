@@ -1,0 +1,40 @@
+info:
+  namespace: weapons_me
+categories:
+  crystal_tools:
+    enabled: true
+    skip_if_already: false
+    icon: "weapons_me:blue_sword"
+    name: Crystal Tools
+    permission: ia.menu
+    items:
+      - "weapons_me:blue_sword"
+      - "weapons_me:blue_axe"
+      - "weapons_me:blue_shovel"
+      - "weapons_me:blue_pickaxe"
+      - "weapons_me:blue_hoe"
+      - "weapons_me:blue_bow"
+      - "weapons_me:green_sword"
+      - "weapons_me:green_axe"
+      - "weapons_me:green_shovel"
+      - "weapons_me:green_pickaxe"
+      - "weapons_me:green_hoe"
+      - "weapons_me:green_bow"
+      - "weapons_me:purple_sword"
+      - "weapons_me:purple_axe"
+      - "weapons_me:purple_shovel"
+      - "weapons_me:purple_pickaxe"
+      - "weapons_me:purple_hoe"
+      - "weapons_me:purple_bow"
+      - "weapons_me:orange_sword"
+      - "weapons_me:orange_axe"
+      - "weapons_me:orange_shovel"
+      - "weapons_me:orange_pickaxe"
+      - "weapons_me:orange_hoe"
+      - "weapons_me:orange_bow"
+      - "weapons_me:red_sword"
+      - "weapons_me:red_axe"
+      - "weapons_me:red_shovel"
+      - "weapons_me:red_pickaxe"
+      - "weapons_me:red_hoe"
+      - "weapons_me:red_bow"

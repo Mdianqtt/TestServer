@@ -43,5 +43,6 @@ ent_keeper_boss:
   - sound{s=entity.ravager.ambient;v=3;p=0.7} @self ~onTimer:180
   - sound{s=entity.ravager.hurt;v=1;p=0.6} @self ~onDamaged
   - sound{s=entity.ravager.death;v=2;p=0.7} @self ~onDeath
+  - skill{s=ent_keeper_title} @self ~ondeath
 
 # 79684KYIBD7D83ONIV8EP

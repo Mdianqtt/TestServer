@@ -1,0 +1,180 @@
+CampamentoPillager:
+  ==: PhatLoot
+  AutoLoot: false
+  BreakAndRespawn: false
+  Global: false
+  LootConditions:
+  - ==: ExperienceCondition
+    Enabled: false
+    Experience: 0
+    Name: ExperienceCondition
+    Option: above
+  - ==: PermissionCondition
+    Enabled: false
+    Name: PermissionCondition
+    Option: has
+    Permission: none
+  - ==: WeatherCondition
+    Enabled: false
+    Name: WeatherCondition
+    Weather: sunny
+  - ==: RegionCondition
+    Enabled: false
+    Name: RegionCondition
+    Option: inside
+    Region: none
+  - ==: PlaceholderDataCondition
+    Enabled: false
+    ExpectedResult: none
+    InputType: string
+    Name: PlaceholderDataCondition
+    Option: equals
+    Placeholder: none
+  - ==: BiomeCondition
+    Biome: PLAINS
+    Enabled: false
+    Name: BiomeCondition
+    Option: inside
+  - ==: TimeCondition
+    Enabled: false
+    Name: TimeCondition
+    Time: day
+  - ==: HealthCondition
+    Enabled: false
+    Health: 0.0
+    Name: HealthCondition
+    Option: above
+  - ==: ItemCondition
+    Enabled: false
+    ItemStack: null
+    Name: ItemCondition
+    Slot: null
+  LootList:
+  - ==: Item
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: SHIELD
+      meta:
+        ==: ItemMeta
+        meta-type: SHIELD
+        enchants:
+          minecraft:unbreaking: 3
+    Probability: 8.0
+  - ==: Item
+    BonusAmount: 1
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: PAPER
+      meta:
+        ==: ItemMeta
+        meta-type: UNSPECIFIC
+        display-name: '{"text":"Rosa de Oro","italic":false,"color":"gold","bold":true}'
+        lore:
+        - '{"text":"Una reliquia legendaria imbuida","italic":false,"color":"gray"}'
+        - '{"text":"en oro puro y magia vital.","italic":false,"color":"gray"}'
+        - '{"text":"","italic":false,"color":"white"}'
+        - '{"text":"Click derecho para consumir","italic":false,"color":"yellow"}'
+        - '{"text":"Efectos:","italic":false,"color":"gold"}'
+        - '{"text":"- Sana 4 Corazones","italic":false,"color":"white"}'
+        - '{"text":"- Regeneración II (10s)","italic":false,"color":"white"}'
+        - '{"text":"- Resistencia I (15s)","italic":false,"color":"white"}'
+        - '{"text":"","italic":false,"color":"white"}'
+        - '{"text":"Se consume al usar","italic":true,"color":"red"}'
+        custom-model-data: 15180
+        PublicBukkitValues: |-
+          {
+              "mythicmobs:prevent_crafting_with": 1b,
+              "mythicmobs:prevent_repairing_with": 1b,
+              "mythicmobs:prevent_smithing_with": 1b,
+              "mythicmobs:type": "RosaDorada"
+          }
+    Probability: 5.0
+  - ==: Item
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: PAPER
+      meta:
+        ==: ItemMeta
+        meta-type: UNSPECIFIC
+        display-name: '{"text":"Rosa de la Vida","italic":false,"color":"light_purple","bold":true}'
+        lore:
+        - '{"text":"Un pétalo rebosante de energía","italic":false,"color":"gray"}'
+        - '{"text":"vital que sana tus heridas.","italic":false,"color":"gray"}'
+        - '{"text":"","italic":false,"color":"white"}'
+        - '{"text":"Click derecho para usar","italic":false,"color":"yellow"}'
+        - '{"text":"Cooldown: 5s","italic":false,"color":"dark_gray"}'
+        custom-model-data: 15132
+        PublicBukkitValues: |-
+          {
+              "mythicmobs:prevent_crafting_with": 1b,
+              "mythicmobs:prevent_repairing_with": 1b,
+              "mythicmobs:prevent_smithing_with": 1b,
+              "mythicmobs:type": "RosaCurativa"
+          }
+    Probability: 10.0
+  - ==: Item
+    BonusAmount: 1
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: GOLDEN_APPLE
+    Probability: 100.0
+  - ==: Item
+    BonusAmount: 5
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: COOKED_PORKCHOP
+      amount: 9
+    Probability: 100.0
+  - ==: Item
+    BonusAmount: 2
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: EMERALD
+      amount: 6
+    Probability: 100.0
+  - ==: Item
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: OMINOUS_BOTTLE
+    Probability: 5.0
+  - ==: Item
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: OMINOUS_BOTTLE
+      meta:
+        ==: ItemMeta
+        meta-type: OMINOUS_BOTTLE
+        ominous-bottle-amplifier: 2
+    Probability: 5.0
+  - ==: Item
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: OMINOUS_BOTTLE
+      meta:
+        ==: ItemMeta
+        meta-type: OMINOUS_BOTTLE
+        ominous-bottle-amplifier: 1
+    Probability: 5.0
+  - ==: Item
+    BonusAmount: 1
+    ItemStack:
+      ==: org.bukkit.inventory.ItemStack
+      v: 3955
+      type: DIAMOND
+    Probability: 50.0
+  Name: CampamentoPillager
+  Reset:
+    Hours: -1
+    Days: 0
+    Seconds: 0
+    Minutes: 0
+  RoundDownTime: false

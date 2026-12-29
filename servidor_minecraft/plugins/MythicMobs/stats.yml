@@ -203,18 +203,18 @@ PARRY_COUNTERATTACK:
 ################################################################
 
 ARMOR_GENERIC:
-  Enabled: false
+  Enabled: true
   Type: DAMAGE_MODIFIER
   Triggers:
     - DAMAGED
   ExecutionPoint: PRE
-  Display: 'Generic Armor'
-  DamageFormula: 'd - v'
+  Display: '§aArmadura Genérica'
+  DamageFormula: 'd / (1 + v / 100)'
   BaseValue: 0
   Formatting:
-    Additive: '+<value> Generic Armor'
-    Multiply: '+<value> Generic Armor'
-    Compound: 'x<value> Generic Armor'
+    Additive: '§a+<value> Defensa'
+    Multiply: '§a+<value> Defensa'
+    Compound: '§ax<value> Defensa'
 
 ARMOR_BLUNT:
   Enabled: false
